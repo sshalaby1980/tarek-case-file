@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Tarek Mohamed Abd El-Aziz - Case file</title>
+<meta name="claude:search" content="A patient case file laid out like a clinical chart. Sections for laboratory results with a trend table and charts, imaging with a CT slice viewer, pathology, cardiology, treatment and dated photographs. Pick a section from the side list, filter by date or test type, and open any report full size.">
+<style>
+@font-face{font-family:"Plex Sans";src:url(fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Plex Sans";src:url(fonts/ibm-plex-sans-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Plex Sans";src:url(fonts/ibm-plex-sans-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Plex Serif";src:url(fonts/ibm-plex-serif-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{--paper:#fff;--tint:#f1f5f6;--ink:#10222e;--mute:#586a76;--rule:#cfd8dc;--teal:#0b6e6e;--teal-d:#084f4f;--bad:#b3261e;--amber:#9a6200;--band:rgba(11,110,110,.10);--accent:#0b6e6e;--card:#fff;--line:#cfd8dc;
+ --sans:"Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--serif:"Plex Serif",Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 15px/1.55 var(--sans);font-feature-settings:"tnum" 1}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+
+/* patient band: the chart header */
+.band{border-top:6px solid var(--teal);border-bottom:1px solid var(--ink);padding:18px 28px 0;background:var(--paper)}
+.band h1{font:500 28px/1.15 var(--serif);margin:0 0 12px;letter-spacing:-.2px}
+.band dl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:0;border-top:1px solid var(--rule)}
+.band dl div{padding:8px 14px 10px 0;border-right:1px solid var(--rule);margin-right:14px}
+.band dl div:last-child{border-right:0;margin-right:0}
+.band dt{font-size:12px;color:var(--mute);line-height:1.3}
+.band dd{margin:1px 0 0;font-weight:500;font-size:14px;line-height:1.35}
+
+.shell{display:grid;grid-template-columns:216px minmax(0,1fr);align-items:start}
+aside{position:sticky;top:0;padding:18px 0 30px;border-right:1px solid var(--rule);min-height:calc(100vh - 150px)}
+aside button{display:flex;justify-content:space-between;align-items:baseline;width:100%;background:none;border:0;border-left:3px solid transparent;padding:8px 18px 8px 25px;text-align:left;cursor:pointer;font-size:14.5px;color:var(--ink)}
+aside button span{font-size:12px;color:var(--mute)}
+aside button:hover{background:var(--tint)}
+aside button.on{border-left-color:var(--teal);font-weight:600;background:var(--tint)}
+main{padding:24px 32px 70px;max-width:1040px;min-width:0}
+footer{border-top:1px solid var(--rule);padding:14px 28px 28px;color:var(--mute);font-size:12.5px;max-width:none}
+
+h2{font:500 21px/1.25 var(--serif);margin:0 0 12px;letter-spacing:-.1px}
+h3{font:600 14px/1.3 var(--sans);margin:0 0 8px}
+.card{margin:0 0 30px;padding:0}
+.card>h2{padding-bottom:8px;border-bottom:1px solid var(--ink)}
+.lead{font:500 25px/1.3 var(--serif);max-width:30em;margin:2px 0 26px;letter-spacing:-.2px}
+.mute{color:var(--mute)}.small{font-size:13.5px}
+ul.tight{margin:0;padding:0;list-style:none}
+ul.tight li{padding:7px 0;border-bottom:1px solid var(--rule);max-width:78ch}
+ul.tight li:last-child{border-bottom:0}
+.note{font-size:12.5px;color:var(--mute);margin-top:8px;max-width:90ch}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px}
+a.lnk{color:var(--teal-d);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+
+/* sub navigation: text tabs; filters: square toggles */
+.sub{display:flex;gap:22px;flex-wrap:wrap;margin:0 0 22px;border-bottom:1px solid var(--rule)}
+.sub button{background:none;border:0;border-bottom:2px solid transparent;padding:0 0 8px;margin-bottom:-1px;cursor:pointer;font-size:15px;color:var(--mute)}
+.sub button.on{color:var(--ink);font-weight:600;border-bottom-color:var(--teal)}
+.chips{display:flex;gap:0;flex-wrap:wrap;margin:0 0 18px}
+.chips button{background:var(--paper);border:1px solid var(--rule);margin:0 -1px -1px 0;padding:5px 11px;font-size:13px;cursor:pointer}
+.chips button:hover{background:var(--tint)}
+.chips button.on{background:var(--ink);border-color:var(--ink);color:#fff;position:relative}
+
+/* ledger tables */
+.tw{overflow-x:auto;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:6px 10px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+th{font-weight:500;font-size:12.5px;color:var(--mute);border-bottom:1px solid var(--ink)}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:var(--paper);font-weight:500;z-index:1;color:var(--ink)}
+td.ref{color:var(--mute);font-size:12.5px;text-align:left}th:nth-child(2){text-align:left}
+td.bad{color:var(--bad);font-weight:600}
+td.hi:after{content:" \25B2";font-size:8px;vertical-align:1px}td.lo:after{content:" \25BC";font-size:8px;vertical-align:1px}
+tbody tr:hover td{background:var(--tint)}
+table.plain td,table.plain th{text-align:left;white-space:normal;vertical-align:top}
+table.plain td:first-child{position:static;white-space:nowrap}
+.unit{font-weight:400;color:var(--mute);font-size:11.5px;margin-left:5px}
+
+/* timeline ledger */
+.tl{margin:0;padding:0;list-style:none;border-top:1px solid var(--ink)}
+.tl li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:0 14px;padding:10px 0;border-bottom:1px solid var(--rule)}
+.tl .when{font-size:13px;color:var(--mute);padding-top:1px}
+.tl .what{font-weight:600}
+.tl .kind{display:inline-block;font-size:11.5px;font-weight:500;margin-left:8px;padding:0 6px;border:1px solid currentColor;vertical-align:1px}
+.tl li.dx .kind{color:var(--teal-d)}.tl li.tx .kind{color:var(--amber)}.tl li.ev .kind{color:var(--bad)}
+.tl .small{color:var(--ink);max-width:70ch}
+
+/* charts */
+.charts{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:0;border-top:1px solid var(--ink);border-left:1px solid var(--rule)}
+.chart{padding:12px 14px 6px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.chart h4{margin:0;font:600 13.5px/1.3 var(--sans)}
+.chart .r{font-size:11.5px;color:var(--mute)}
+.chart svg{width:100%;height:auto;display:block;overflow:visible;font-family:var(--sans)}
+
+/* documents */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px}
+.doc{background:var(--paper);border:1px solid var(--rule);border-radius:2px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;text-align:left;padding:0}
+.doc:hover{border-color:var(--ink)}
+.doc .th{aspect-ratio:4/5;background:#fff center top/cover no-repeat;border-bottom:1px solid var(--rule)}
+.doc .cap{padding:8px 10px 10px}
+.doc .dt{font-size:12px;color:var(--mute)}
+.doc .ti{font-size:13px;font-weight:500;line-height:1.35;margin-top:2px}
+.doc .so{font-size:11.5px;color:var(--mute);margin-top:3px}
+.photos{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.photos .th{aspect-ratio:5/4;background-color:#000;background-size:cover;background-position:center}
+.photos .ti{font-size:14px;font-weight:600}
+.dgroup{display:grid;grid-template-columns:104px minmax(0,1fr);gap:0 14px;padding:16px 0;border-top:1px solid var(--rule)}
+.dgroup:first-of-type{border-top:1px solid var(--ink)}
+.dgroup>h3{margin:0;font:500 15px/1.3 var(--serif)}
+main>div>h2,.sechead{padding-bottom:8px;border-bottom:1px solid var(--ink);margin-top:34px}
+
+/* CT viewer: the one dark surface, like a reading-room monitor */
+.viewer{background:#000;color:#dfe7ea;border-radius:2px;overflow:hidden}
+.viewer .stage{display:flex;justify-content:center;align-items:center;min-height:260px;touch-action:pan-y}
+.viewer img{max-width:100%;max-height:70vh;display:block}
+.viewer .bar{display:flex;gap:8px;align-items:center;padding:8px 12px;background:#0a1114;flex-wrap:wrap}
+.viewer .bar button{background:none;color:#dfe7ea;border:1px solid #33464f;font-size:13px;padding:5px 11px;cursor:pointer}
+.viewer .bar button.on{background:#dfe7ea;border-color:#dfe7ea;color:#0a1114;font-weight:600}
+.viewer input[type=range]{flex:1;min-width:140px;accent-color:#5fc4c4}
+.viewer .n{font-size:13px;min-width:104px;text-align:right}
+
+#lb{position:fixed;inset:0;background:rgba(6,12,15,.96);z-index:100;display:none;flex-direction:column}
+#lb.on{display:flex}
+#lb .top{display:flex;align-items:center;gap:8px;padding:10px 14px;color:#e8eef0}
+#lb .top .t{flex:1;font-size:14px;font-weight:600;line-height:1.3}
+#lb .top .t small{display:block;font-weight:400;color:#a9b8bf}
+#lb button{background:none;color:#e8eef0;border:1px solid #3b4d55;font-size:14px;padding:6px 12px;cursor:pointer}
+#lb .body{flex:1;overflow:auto;display:flex;justify-content:center;align-items:flex-start;padding:0 8px 16px}
+#lb img{max-width:100%;height:auto;background:#fff;cursor:zoom-in}
+#lb.zoom img{max-width:none;width:200%;cursor:zoom-out}
+#lb.zoom .body{justify-content:flex-start}
+input.search{width:100%;max-width:380px;padding:8px 12px;border:1px solid var(--ink);border-radius:0;background:var(--paper);color:var(--ink);font:inherit;margin-bottom:16px}
+
+@media (max-width:880px){
+ .band{padding:14px 16px 0}.band h1{font-size:23px}
+ .band dl{grid-template-columns:1fr 1fr}.band dl div{border-right:0;margin-right:0;border-bottom:1px solid var(--rule)}.band dl div:nth-last-child(-n+1){border-bottom:0}
+ .shell{display:block}
+ aside{position:sticky;top:0;z-index:20;background:var(--paper);display:flex;overflow-x:auto;padding:0 8px;border-right:0;border-bottom:1px solid var(--ink);min-height:0;scrollbar-width:none}
+ aside::-webkit-scrollbar{display:none}
+ aside button{width:auto;flex:none;border-left:0;border-bottom:3px solid transparent;padding:11px 10px 8px;white-space:nowrap;gap:6px}
+ aside button.on{border-bottom-color:var(--teal);background:none}
+ main{padding:18px 16px 50px}
+ .two{grid-template-columns:1fr;gap:0}
+ .lead{font-size:21px}
+ .tl li,.dgroup{grid-template-columns:1fr}.tl .when{padding-bottom:2px}.dgroup>h3{margin-bottom:10px}
+ .grid{grid-template-columns:repeat(2,1fr);gap:10px}
+}
+</style>
+</head>
+<body>
+<div class="band">
+  <h1>Tarek Mohamed Abd El-Aziz</h1>
+  <dl>
+    <div><dt>Patient</dt><dd>Male, 65 years</dd></div>
+    <div><dt>Diagnosis</dt><dd>Squamous cell carcinoma, left lateral tongue</dd></div>
+    <div><dt>Stage at diagnosis</dt><dd>IVA (PET/CT 01/11/2026)</dd></div>
+    <div><dt>Airway and feeding</dt><dd>Tracheostomy and gastrostomy since 08/12/2026</dd></div>
+    <div><dt>File updated</dt><dd>26/12/2026</dd></div>
+  </dl>
+</div>
+<div class="shell"><aside id="nav" aria-label="Sections"></aside><main id="app"></main></div>
+<footer>Compiled by the family from the original reports, for the treating doctors. CT images are screen captures for orientation only; use the original DICOM study for diagnosis and planning.</footer>
+<div id="lb" role="dialog" aria-modal="true">
+  <div class="top"><div class="t" id="lbt"></div><button id="lbp" aria-label="Previous">&#8249;</button><button id="lbn" aria-label="Next">&#8250;</button><button id="lbx" aria-label="Close">&#10005;</button></div>
+  <div class="body" id="lbb"><img id="lbi" alt=""></div>
+</div>
+<script>
+const DATA = {"docs": [{"t": "MRI Neck & Nasopharynx with Contrast", "d": "19/10/2026", "f": "img/d00.jpg", "s": "Dr. Rana Adel", "c": "mri"}, {"t": "Complete Blood Count (CBC)", "d": "19/10/2026", "f": "img/d01.jpg", "s": "Life Lab", "c": "lab", "k": ["CBC"]}, {"t": "Complete Blood Picture (CBC)", "d": "26/10/2026", "f": "img/d02.jpg", "s": "Cairo University Lab", "c": "lab", "k": ["CBC"]}, {"t": "Coagulation Profile (PT / INR)", "d": "26/10/2026", "f": "img/d03.jpg", "s": "Cairo University Lab", "c": "lab", "k": ["Coagulation"]}, {"t": "Pathology Report - Tongue Punch Biopsy (acantholytic SCC, grade II-III)", "d": "27/10/2026", "f": "img/d04.jpg", "s": "Dr. Elia Anis Labs", "c": "path"}, {"t": "PET/CT Whole Body - Page 1 of 3", "d": "01/11/2026", "f": "img/d05.jpg", "s": "El Masa Scan", "c": "pet"}, {"t": "PET/CT Whole Body - Page 2 of 3", "d": "01/11/2026", "f": "img/d06.jpg", "s": "El Masa Scan", "c": "pet"}, {"t": "PET/CT Whole Body - Page 3 of 3 (Opinion)", "d": "01/11/2026", "f": "img/d07.jpg", "s": "El Masa Scan", "c": "pet"}, {"t": "Immunohistochemistry - PD-L1 (22C3) CPS = 100, Positive", "d": "04/11/2026", "f": "img/d08.jpg", "s": "Dr. Elia Anis Labs", "c": "path"}, {"t": "Immunohistochemistry - p16 (Positive, 70% of tumor cells)", "d": "04/11/2026", "f": "img/d09.jpg", "s": "Dr. Elia Anis Labs", "c": "path"}, {"t": "Liver & Renal Profile", "d": "05/11/2026", "f": "img/d10.jpg", "s": "Life Lab", "c": "lab", "k": ["Liver", "Kidney"]}, {"t": "Electrocardiogram (ECG)", "d": "05/11/2026", "f": "img/d11.jpg", "s": "Dar AlQalb", "c": "cardio"}, {"t": "Transthoracic Echocardiography Report", "d": "05/11/2026", "f": "img/d12.jpg", "s": "Dar AlQalb", "c": "cardio"}, {"t": "Cardiology Pre-operative Evaluation Letter", "d": "05/11/2026", "f": "img/d13.jpg", "s": "Prof. Osama Shoeib", "c": "cardio"}, {"t": "Echo Images - Page 1 of 2", "d": "05/11/2026", "f": "img/d14.jpg", "s": "Dar AlQalb", "c": "cardio"}, {"t": "Echo Images - Page 2 of 2", "d": "05/11/2026", "f": "img/d15.jpg", "s": "Dar AlQalb", "c": "cardio"}, {"t": "Complete Blood Count - Day 3 post cycle 1", "d": "10/11/2026", "f": "img/d16.jpg", "s": "Life Lab", "c": "lab", "k": ["CBC"]}, {"t": "Electrolytes - Day 3 post cycle 1", "d": "10/11/2026", "f": "img/d17.jpg", "s": "Life Lab", "c": "lab", "k": ["Electrolytes"]}, {"t": "Liver & Renal Profile - Day 3 post cycle 1", "d": "10/11/2026", "f": "img/d18.jpg", "s": "Life Lab", "c": "lab", "k": ["Liver", "Kidney"]}, {"t": "Complete Blood Count - Day 15 post cycle 1", "d": "22/11/2026", "f": "img/d19.jpg", "s": "Life Lab", "c": "lab", "k": ["CBC"]}, {"t": "HbA1c 7.2% - Random Glucose 332 - Electrolytes - Renal Profile", "d": "22/11/2026", "f": "img/d20.jpg", "s": "Life Lab", "c": "lab", "k": ["Kidney", "Electrolytes", "Diabetes"]}, {"t": "Complete Blood Count - pre cycle 2", "d": "27/11/2026", "f": "img/d21.jpg", "s": "Life Lab", "c": "lab", "k": ["CBC"]}, {"t": "Thyroid Profile (FT3, FT4, TSH) & Liver Profile - pre cycle 2", "d": "27/11/2026", "f": "img/d22.jpg", "s": "Life Lab", "c": "lab", "k": ["Liver", "Thyroid"]}, {"t": "Renal Profile & Uric Acid - pre cycle 2", "d": "27/11/2026", "f": "img/d23.jpg", "s": "Life Lab", "c": "lab", "k": ["Kidney"]}, {"t": "Pain clinic prescription - taken for no more than one day", "d": "29/11/2026", "f": "img/d24.jpg", "s": "Pain clinic (name withheld)", "c": "rx"}, {"t": "Second pain prescription - taken for no more than one day; tramadol never taken", "d": "03/12/2026", "f": "img/d25.jpg", "s": "Pain management – Cairo University", "c": "rx"}, {"t": "Hospital labs - Hematology (page 1 of 5)", "d": "07/12/2026", "f": "img/d26.jpg", "s": "Badran Hospital", "c": "lab", "k": ["CBC"]}, {"t": "Hospital labs - Hematology, second sample (page 2 of 5)", "d": "07/12/2026", "f": "img/d27.jpg", "s": "Badran Hospital", "c": "lab", "k": ["CBC"]}, {"t": "Hospital labs - Chemistry (page 3 of 5)", "d": "07/12/2026", "f": "img/d28.jpg", "s": "Badran Hospital", "c": "lab", "k": ["Liver", "Kidney", "Electrolytes"]}, {"t": "Hospital labs - Coagulation (page 4 of 5)", "d": "07/12/2026", "f": "img/d29.jpg", "s": "Badran Hospital", "c": "lab", "k": ["Coagulation"]}, {"t": "Hospital labs - HCV Ab and HBsAg, both negative (page 5 of 5)", "d": "07/12/2026", "f": "img/d30.jpg", "s": "Badran Hospital", "c": "lab", "k": ["Hospital panel"]}, {"t": "Complete Blood Count - day 5 after tracheostomy and gastrostomy", "d": "13/12/2026", "f": "img/d31.jpg", "s": "Life Lab", "c": "lab", "k": ["CBC", "Liver"]}, {"t": "Electrolytes & Liver Profile (albumin 3.3, sodium 131)", "d": "13/12/2026", "f": "img/d32.jpg", "s": "Life Lab", "c": "lab", "k": ["Liver", "Electrolytes"]}, {"t": "Renal Profile", "d": "13/12/2026", "f": "img/d33.jpg", "s": "Life Lab", "c": "lab", "k": ["Kidney"]}, {"t": "Complete Blood Count - WBC 20.81 thousand, differential pending", "d": "15/12/2026", "f": "img/d34.jpg", "s": "Life Lab", "c": "lab", "k": ["CBC"]}, {"t": "CRP 61, troponin and CK normal, calcium 2.74, free T4 1.6 (page 1 of 2)", "d": "15/12/2026", "f": "img/d35.jpg", "s": "Life Lab", "c": "lab", "k": ["Electrolytes", "Inflammation", "Thyroid", "Cardiac markers"]}, {"t": "TSH 0.13, albumin 3.4, procalcitonin 0.25 (page 2 of 2)", "d": "15/12/2026", "f": "img/d36.jpg", "s": "Life Lab", "c": "lab", "k": ["Liver", "Inflammation", "Thyroid"]}, {"t": "Complete Blood Count - WBC 24.16 thousand, neutrophils 95%, lymphocytes 2%", "d": "19/12/2026", "f": "img/d37.jpg", "s": "Life Lab", "c": "lab", "k": ["CBC"]}, {"t": "Liver & Renal Profile - albumin 2.8, total protein 5.9, urea 55", "d": "19/12/2026", "f": "img/d38.jpg", "s": "Life Lab", "c": "lab", "k": ["Liver", "Kidney"]}, {"t": "CRP 24.8, electrolytes (sodium 130.3, calcium 2.46), coagulation normal", "d": "19/12/2026", "f": "img/d39.jpg", "s": "Life Lab", "c": "lab", "k": ["Electrolytes", "Coagulation", "Inflammation"]}, {"t": "Blood gases - pH 7.451, pCO2 33.4, pO2 62.6, O2 saturation 93.2%", "d": "19/12/2026", "f": "img/d40.jpg", "s": "Life Lab", "c": "lab", "k": ["Blood gases"]}, {"t": "Echocardiography (bedside) - EF 62%, inferior and inferolateral hypokinesia", "d": "21/12/2026", "f": "img/d41.jpg", "s": "El Safa Hospital", "c": "cardio"}, {"t": "ECG - 21/12, 17:00", "d": "21/12/2026", "f": "img/d42.jpg", "s": "El Safa Hospital", "c": "cardio"}, {"t": "Complete Blood Count - WBC 29.6 thousand, band forms 8% (page 1 of 2)", "d": "21/12/2026", "f": "img/d43.jpg", "s": "El Safa Hospital", "c": "lab", "k": ["CBC"]}, {"t": "Complete Blood Count - comment (page 2 of 2)", "d": "21/12/2026", "f": "img/d44.jpg", "s": "El Safa Hospital", "c": "lab", "k": ["CBC"]}, {"t": "Chemistry - sodium 125, creatinine 0.59, AST 23, CK-MB 14, INR 0.90", "d": "21/12/2026", "f": "img/d45.jpg", "s": "El Safa Hospital", "c": "lab", "k": ["Liver", "Kidney", "Electrolytes", "Coagulation", "Cardiac markers"]}, {"t": "PTT 26, CRP 21.1, troponin I 0.076 ng/ml", "d": "21/12/2026", "f": "img/d46.jpg", "s": "El Safa Hospital", "c": "lab", "k": ["Coagulation", "Inflammation", "Cardiac markers"]}, {"t": "CT Neck with contrast - Page 1 of 3", "d": "21/12/2026", "f": "img/d47.jpg", "s": "Radiology report", "c": "ct"}, {"t": "CT Neck with contrast - Page 2 of 3 (Opinion)", "d": "21/12/2026", "f": "img/d48.jpg", "s": "Radiology report", "c": "ct"}, {"t": "CT Chest with contrast - Page 3 of 3", "d": "21/12/2026", "f": "img/d49.jpg", "s": "Radiology report", "c": "ct"}, {"t": "CT Neck film 1 of 3 - axial, skull base to oral cavity", "d": "21/12/2026", "f": "img/d50.jpg", "s": "Alfa Scan (photograph of the film)", "c": "ct"}, {"t": "CT Neck film 2 of 3 - axial, oral cavity to lower neck (photograph mirrored to correct orientation)", "d": "21/12/2026", "f": "img/d51.jpg", "s": "Alfa Scan (photograph of the film)", "c": "ct"}, {"t": "CT Neck film 3 of 3 - coronal", "d": "21/12/2026", "f": "img/d52.jpg", "s": "Alfa Scan (photograph of the film)", "c": "ct"}, {"t": "CT Chest film 1 of 4 - axial, mediastinal window", "d": "21/12/2026", "f": "img/d53.jpg", "s": "Alfa Scan (photograph of the film)", "c": "ct"}, {"t": "CT Chest film 2 of 4 - lower chest and upper abdomen, with coronal views", "d": "21/12/2026", "f": "img/d54.jpg", "s": "Alfa Scan (photograph of the film)", "c": "ct"}, {"t": "CT Chest film 3 of 4 - axial, lung window", "d": "21/12/2026", "f": "img/d55.jpg", "s": "Alfa Scan (photograph of the film)", "c": "ct"}, {"t": "CT Chest film 4 of 4 - lung window, lower chest and coronal views", "d": "21/12/2026", "f": "img/d56.jpg", "s": "Alfa Scan (photograph of the film)", "c": "ct"}, {"t": "CT Neck - axial images 1 - 20 of 40 (soft-tissue window)", "d": "21/12/2026", "f": "img/d57.jpg", "s": "Alfa Scan portal (screen captures from the online viewer)", "c": "ct"}, {"t": "CT Neck - axial images 21 - 40 of 40", "d": "21/12/2026", "f": "img/d58.jpg", "s": "Alfa Scan portal (screen captures from the online viewer)", "c": "ct"}, {"t": "CT Neck - sagittal images 3 - 18 of 44", "d": "21/12/2026", "f": "img/d59.jpg", "s": "Alfa Scan portal (screen captures from the online viewer)", "c": "ct"}, {"t": "CT Neck - sagittal images 19 - 40 of 44 (selected)", "d": "21/12/2026", "f": "img/d60.jpg", "s": "Alfa Scan portal (screen captures from the online viewer)", "c": "ct"}, {"t": "CT Neck - coronal images, every second slice of 22", "d": "21/12/2026", "f": "img/d61.jpg", "s": "Alfa Scan portal (screen captures from the online viewer)", "c": "ct"}], "series": [{"id": "ax", "name": "Axial", "n": 40, "imgs": [{"k": 1, "f": "ct/ax_01.jpg"}, {"k": 2, "f": "ct/ax_02.jpg"}, {"k": 3, "f": "ct/ax_03.jpg"}, {"k": 4, "f": "ct/ax_04.jpg"}, {"k": 5, "f": "ct/ax_05.jpg"}, {"k": 6, "f": "ct/ax_06.jpg"}, {"k": 7, "f": "ct/ax_07.jpg"}, {"k": 8, "f": "ct/ax_08.jpg"}, {"k": 9, "f": "ct/ax_09.jpg"}, {"k": 10, "f": "ct/ax_10.jpg"}, {"k": 11, "f": "ct/ax_11.jpg"}, {"k": 12, "f": "ct/ax_12.jpg"}, {"k": 13, "f": "ct/ax_13.jpg"}, {"k": 14, "f": "ct/ax_14.jpg"}, {"k": 15, "f": "ct/ax_15.jpg"}, {"k": 16, "f": "ct/ax_16.jpg"}, {"k": 17, "f": "ct/ax_17.jpg"}, {"k": 18, "f": "ct/ax_18.jpg"}, {"k": 19, "f": "ct/ax_19.jpg"}, {"k": 20, "f": "ct/ax_20.jpg"}, {"k": 21, "f": "ct/ax_21.jpg"}, {"k": 22, "f": "ct/ax_22.jpg"}, {"k": 23, "f": "ct/ax_23.jpg"}, {"k": 24, "f": "ct/ax_24.jpg"}, {"k": 25, "f": "ct/ax_25.jpg"}, {"k": 26, "f": "ct/ax_26.jpg"}, {"k": 27, "f": "ct/ax_27.jpg"}, {"k": 28, "f": "ct/ax_28.jpg"}, {"k": 29, "f": "ct/ax_29.jpg"}, {"k": 30, "f": "ct/ax_30.jpg"}, {"k": 31, "f": "ct/ax_31.jpg"}, {"k": 32, "f": "ct/ax_32.jpg"}, {"k": 33, "f": "ct/ax_33.jpg"}, {"k": 34, "f": "ct/ax_34.jpg"}, {"k": 35, "f": "ct/ax_35.jpg"}, {"k": 36, "f": "ct/ax_36.jpg"}, {"k": 37, "f": "ct/ax_37.jpg"}, {"k": 38, "f": "ct/ax_38.jpg"}, {"k": 39, "f": "ct/ax_39.jpg"}, {"k": 40, "f": "ct/ax_40.jpg"}]}, {"id": "sag", "name": "Sagittal", "n": 44, "imgs": [{"k": 3, "f": "ct/sag_03.jpg"}, {"k": 4, "f": "ct/sag_04.jpg"}, {"k": 5, "f": "ct/sag_05.jpg"}, {"k": 6, "f": "ct/sag_06.jpg"}, {"k": 7, "f": "ct/sag_07.jpg"}, {"k": 8, "f": "ct/sag_08.jpg"}, {"k": 9, "f": "ct/sag_09.jpg"}, {"k": 10, "f": "ct/sag_10.jpg"}, {"k": 11, "f": "ct/sag_11.jpg"}, {"k": 12, "f": "ct/sag_12.jpg"}, {"k": 13, "f": "ct/sag_13.jpg"}, {"k": 14, "f": "ct/sag_14.jpg"}, {"k": 15, "f": "ct/sag_15.jpg"}, {"k": 16, "f": "ct/sag_16.jpg"}, {"k": 17, "f": "ct/sag_17.jpg"}, {"k": 18, "f": "ct/sag_18.jpg"}, {"k": 19, "f": "ct/sag_19.jpg"}, {"k": 20, "f": "ct/sag_20.jpg"}, {"k": 21, "f": "ct/sag_21.jpg"}, {"k": 22, "f": "ct/sag_22.jpg"}, {"k": 23, "f": "ct/sag_23.jpg"}, {"k": 24, "f": "ct/sag_24.jpg"}, {"k": 25, "f": "ct/sag_25.jpg"}, {"k": 26, "f": "ct/sag_26.jpg"}, {"k": 28, "f": "ct/sag_28.jpg"}, {"k": 30, "f": "ct/sag_30.jpg"}, {"k": 32, "f": "ct/sag_32.jpg"}, {"k": 34, "f": "ct/sag_34.jpg"}, {"k": 36, "f": "ct/sag_36.jpg"}, {"k": 38, "f": "ct/sag_38.jpg"}, {"k": 40, "f": "ct/sag_40.jpg"}]}, {"id": "cor", "name": "Coronal", "n": 22, "imgs": [{"k": 2, "f": "ct/cor_02.jpg"}, {"k": 4, "f": "ct/cor_04.jpg"}, {"k": 6, "f": "ct/cor_06.jpg"}, {"k": 8, "f": "ct/cor_08.jpg"}, {"k": 10, "f": "ct/cor_10.jpg"}, {"k": 12, "f": "ct/cor_12.jpg"}, {"k": 14, "f": "ct/cor_14.jpg"}, {"k": 16, "f": "ct/cor_16.jpg"}, {"k": 18, "f": "ct/cor_18.jpg"}, {"k": 20, "f": "ct/cor_20.jpg"}]}], "photos": [{"d": "19/10/2026", "n": "Before treatment", "f": "tongue/t00.jpg"}, {"d": "01/11/2026", "n": "Day of PET/CT", "f": "tongue/t01.jpg"}, {"d": "10/11/2026", "n": "3 days after chemotherapy", "f": "tongue/t02.jpg"}, {"d": "18/11/2026", "n": "", "f": "tongue/t03.jpg"}, {"d": "27/11/2026", "n": "Eve of pembrolizumab (selfie)", "f": "tongue/t04.jpg"}, {"d": "13/12/2026", "n": "After tracheostomy", "f": "tongue/t05.jpg"}, {"d": "15/12/2026", "n": "", "f": "tongue/t06.jpg"}, {"d": "16/12/2026", "n": "", "f": "tongue/t07.jpg"}, {"d": "16/12/2026", "n": "Three views, about 14:25", "f": "tongue/x0.jpg"}, {"d": "17/12/2026", "n": "Three views, about 19:00", "f": "tongue/x1.jpg"}, {"d": "18/12/2026", "n": "Four views, about 20:00", "f": "tongue/x2.jpg"}, {"d": "24/12/2026", "n": "Dawn", "f": "tongue/x3.jpg"}, {"d": "24/12/2026", "n": "About 20:50", "f": "tongue/x4.jpg"}], "labs": {"dates": ["2026-10-19", "2026-10-26", "2026-11-05", "2026-11-10", "2026-11-22", "2026-11-27", "2026-12-07", "2026-12-13", "2026-12-15", "2026-12-19", "2026-12-21"], "labels": ["19/10", "26/10", "05/11", "10/11", "22/11", "27/11", "07/12 *", "13/12", "15/12", "19/12", "21/12"], "rows": [{"name": "Hemoglobin", "unit": "g/dl", "ref": "13 - 17", "lo": 13, "hi": 17, "v": [14.3, 16.0, null, 14.0, 12.7, 13.0, [14.7, 14.5], 14.1, 13.0, 12.7, 12.9]}, {"name": "WBC", "unit": "x10^3/uL", "ref": "4 - 11", "lo": 4, "hi": 11, "v": [8.18, 8.6, null, 9.13, 10.23, 11.42, [14.23, 14.17], 14.57, 20.81, 24.16, 29.6]}, {"name": "Neutrophils", "unit": "%", "ref": "40 - 75", "lo": 40, "hi": 75, "v": [80, 69.2, null, 85, 87, 71, [88, 93], 90, null, 95, 94]}, {"name": "Lymphocytes", "unit": "%", "ref": "20 - 45", "lo": 20, "hi": 45, "v": [14, 23.0, null, 12, 7, 21, [7, 4], 6, null, 2, 3]}, {"name": "Platelets", "unit": "x10^3/uL", "ref": "150 - 450", "lo": 150, "hi": 450, "v": [254, 284, null, 302, 245, 176, [163, 170], 312, 362, 266, 302]}, {"name": "CRP", "unit": "mg/l", "ref": "below 6", "lo": 0, "hi": 6, "v": [null, null, null, null, null, null, null, null, 61, 24.8, 21.1]}, {"name": "Procalcitonin", "unit": "ng/ml", "ref": "below 0.5", "lo": 0, "hi": 0.5, "v": [null, null, null, null, null, null, null, null, 0.25, null, null]}, {"name": "Creatinine", "unit": "mg/dl", "ref": "0.7 - 1.2", "lo": 0.7, "hi": 1.2, "v": [null, null, 1.0, 0.92, 0.99, 0.97, [0.5, 0.77], 0.94, null, 0.9, 0.59]}, {"name": "Urea", "unit": "mg/dl", "ref": "15 - 45", "lo": 15, "hi": 45, "v": [null, null, 38, 54, 60, 68, [35.7, 21.3], 49, null, 55, null]}, {"name": "Sodium", "unit": "mmol/l", "ref": "135 - 145", "lo": 135, "hi": 145, "v": [null, null, null, 132.2, 132.2, null, [140, 133], 131.1, null, 130.3, 125]}, {"name": "Potassium", "unit": "mmol/l", "ref": "3.5 - 5.5", "lo": 3.5, "hi": 5.5, "v": [null, null, null, 4.01, 4.75, null, [4.08, 4.59], 4.58, null, 4.04, 4.1]}, {"name": "Magnesium", "unit": "mg/dl", "ref": "1.8 - 2.9", "lo": 1.8, "hi": 2.9, "v": [null, null, null, 2.17, 2.05, null, null, 2.3, null, 1.98, null]}, {"name": "Calcium, total", "unit": "mmol/l", "ref": "2.2 - 2.9", "lo": 2.2, "hi": 2.9, "v": [null, null, null, 2.23, null, null, null, 2.74, 2.74, 2.46, null]}, {"name": "Albumin", "unit": "g/dl", "ref": "3.5 - 5.4", "lo": 3.5, "hi": 5.4, "v": [null, null, 3.84, 3.7, null, null, 4.51, 3.3, 3.4, 2.8, null]}, {"name": "AST (SGOT)", "unit": "U/L", "ref": "up to 40", "lo": 0, "hi": 40, "v": [null, null, 20, 16, null, 19, [11, 19], 28, null, 21, 23]}, {"name": "ALT (SGPT)", "unit": "U/L", "ref": "up to 40", "lo": 0, "hi": 40, "v": [null, null, 36, 44, null, 22, [19, 25], 39, null, 44, null]}, {"name": "Bilirubin, total", "unit": "mg/dl", "ref": "up to 1.0", "lo": 0, "hi": 1.0, "v": [null, null, 0.7, 1.0, null, 1.04, [1.19, 0.74], 0.9, null, 0.7, null]}, {"name": "TSH", "unit": "uIU/ml", "ref": "0.3 - 5", "lo": 0.3, "hi": 5, "v": [null, null, null, null, null, 3.7, null, null, 0.13, null, null]}, {"name": "Free T4", "unit": "ng/dl", "ref": "1 - 1.6", "lo": 1, "hi": 1.6, "v": [null, null, null, null, null, 1.27, null, null, 1.6, null, null]}, {"name": "INR", "unit": "", "ref": "0.9 - 1.3", "lo": 0.9, "hi": 1.3, "v": [null, 0.94, null, null, null, null, [1.28, 1.09], null, null, 1.0, 0.9]}, {"name": "Random glucose", "unit": "mg/dl", "ref": "80 - 140", "lo": 80, "hi": 140, "v": [null, null, null, null, 332, null, null, null, null, null, null]}], "events": [["2026-11-07", "Chemo"], ["2026-11-28", "Pembro"], ["2026-12-07", "Hospital"]]}};
+const $=(s,r=document)=>r.querySelector(s);
+const h=(tag,attrs={},...kids)=>{const e=document.createElement(tag);for(const k in attrs){if(k==='class')e.className=attrs[k];else if(k==='html')e.innerHTML=attrs[k];else if(k.startsWith('on'))e.addEventListener(k.slice(2),attrs[k]);else if(k==='style')e.style.cssText=attrs[k];else e.setAttribute(k,attrs[k]);}for(const c of kids.flat()){if(c==null)continue;e.append(c.nodeType?c:document.createTextNode(c));}return e;};
+const key=d=>{const m=d.match(/(\d\d)\/(\d\d)\/(\d{4})/);return m?m[3]+m[2]+m[1]:'0'};
+const docs=DATA.docs, byCat=c=>docs.filter(d=>d.c===c);
+
+/* ---------- lightbox ---------- */
+let LB={list:[],i:0};
+function openLB(list,i){LB={list,i};showLB();$('#lb').classList.add('on');document.body.style.overflow='hidden';}
+function showLB(){const d=LB.list[LB.i];$('#lbi').src=d.f;$('#lbt').innerHTML='';$('#lbt').append(d.t||d.d,h('small',{},[d.t?d.d:'',d.s||d.n||''].filter(Boolean).join('  -  ')+'   ('+(LB.i+1)+' of '+LB.list.length+')'));$('#lb').classList.remove('zoom');$('#lbb').scrollTo(0,0);$('#lbp').style.visibility=$('#lbn').style.visibility=LB.list.length>1?'visible':'hidden';}
+function closeLB(){$('#lb').classList.remove('on');document.body.style.overflow='';}
+function stepLB(n){LB.i=(LB.i+n+LB.list.length)%LB.list.length;showLB();}
+$('#lbx').onclick=closeLB;$('#lbp').onclick=()=>stepLB(-1);$('#lbn').onclick=()=>stepLB(1);
+
+$('#lbi').onclick=()=>$('#lb').classList.toggle('zoom');
+document.addEventListener('keydown',e=>{if($('#lb').classList.contains('on')){if(e.key==='Escape')closeLB();if(e.key==='ArrowLeft')stepLB(-1);if(e.key==='ArrowRight')stepLB(1);}else if(window._viewerKey)window._viewerKey(e);});
+
+/* ---------- shared pieces ---------- */
+function docGrid(list,cls=''){return h('div',{class:'grid '+cls},list.map((d,i)=>h('button',{class:'doc',onclick:()=>openLB(list,i)},h('div',{class:'th',style:`background-image:url("${d.f}")`}),h('div',{class:'cap'},h('div',{class:'dt'},d.d),h('div',{class:'ti'},d.t||d.n||''),d.s?h('div',{class:'so'},d.s):null))));}
+function byDate(list){const g={};list.forEach(d=>(g[d.d]=g[d.d]||[]).push(d));return Object.keys(g).sort((a,b)=>key(b)-key(a)).map(k=>h('div',{class:'dgroup'},h('h3',{},k),docGrid(g[k])));}
+function card(title,...kids){return h('div',{class:'card'},title?h('h2',{},title):null,kids);}
+function ul(arr){return h('ul',{class:'tight'},arr.map(x=>h('li',{html:x})));}
+function plainTable(head,rows){return h('div',{class:'tw'},h('table',{class:'plain'},head.some(Boolean)?h('thead',{},h('tr',{},head.map(x=>h('th',{},x)))):null,h('tbody',{},rows.map(r=>h('tr',{},r.map(c=>h('td',{html:c})))))));}
+function subTabs(defs,cur,base){return h('div',{class:'sub'},defs.map(([id,label])=>h('button',{class:id===cur?'on':'',onclick:()=>go(base+'-'+id)},label)));}
+
+/* ---------- labs ---------- */
+const L=DATA.labs;
+const fmt=v=>v==null?'-':Array.isArray(v)?v.join(' / '):String(v);
+const isBad=(v,r)=>v!=null&&(Array.isArray(v)?v:[v]).some(x=>x<r.lo||x>r.hi);
+const mean=v=>Array.isArray(v)?(v[0]+v[1])/2:v;
+function labTable(){const t=h('table',{},h('thead',{},h('tr',{},h('th',{},'Test'),h('th',{},'Reference'),L.labels.map(x=>h('th',{},x)))),h('tbody',{},L.rows.map(r=>h('tr',{},h('td',{},r.name,h('span',{class:'unit'},r.unit)),h('td',{class:'ref'},r.ref),r.v.map(v=>h('td',{class:isBad(v,r)?('bad'+(Array.isArray(v)?'':v>r.hi?' hi':' lo')):''},fmt(v)))))));return h('div',{class:'tw'},t);}
+function chart(r){const pts=r.v.map((v,i)=>v==null?null:{x:+new Date(L.dates[i]),y:mean(v),raw:v,lab:L.labels[i].replace(' *','')}).filter(Boolean);if(pts.length<3)return null;
+  const W=300,H=150,ml=34,mr=14,mt=16,mb=22;const x0=+new Date(L.dates[0])-3*864e5,x1=+new Date(L.dates[L.dates.length-1])+4*864e5;
+  let lo=Math.min(r.lo,...pts.map(p=>p.y)),hi=Math.max(r.hi,...pts.map(p=>p.y));const pad=(hi-lo)*.14||1;lo-=pad;hi+=pad;
+  const X=v=>ml+(v-x0)/(x1-x0)*(W-ml-mr),Y=v=>mt+(hi-v)/(hi-lo)*(H-mt-mb);
+  const ns='http://www.w3.org/2000/svg';const s=document.createElementNS(ns,'svg');s.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const add=(tag,a,txt)=>{const e=document.createElementNS(ns,tag);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;s.append(e);return e;};
+  add('rect',{x:ml,y:Y(r.hi),width:W-ml-mr,height:Math.max(1,Y(r.lo)-Y(r.hi)),fill:'var(--band)'});
+  [lo+pad,hi-pad].forEach(v=>{add('line',{x1:ml,x2:W-mr,y1:Y(v),y2:Y(v),stroke:'var(--line)','stroke-width':.6});add('text',{x:ml-5,y:Y(v)+3.5,'text-anchor':'end','font-size':9.5,fill:'var(--mute)'},+v.toFixed(v<10?2:v<100?1:0));});
+  L.events.forEach(([d,l])=>{const x=X(+new Date(d));add('line',{x1:x,x2:x,y1:mt,y2:H-mb,stroke:'var(--mute)','stroke-width':.7,'stroke-dasharray':'3 3'});add('text',{x:x,y:mt-5,'text-anchor':'middle','font-size':8.5,fill:'var(--mute)'},l);});
+  add('polyline',{points:pts.map(p=>X(p.x)+','+Y(p.y)).join(' '),fill:'none',stroke:'var(--accent)','stroke-width':2,'stroke-linejoin':'round'});
+  pts.forEach((p,i)=>{const bad=isBad(p.raw,r);const c=add('circle',{cx:X(p.x),cy:Y(p.y),r:bad?3.6:3.2,fill:bad?'var(--bad)':'var(--accent)',stroke:'var(--card)','stroke-width':1.2});const t=document.createElementNS(ns,'title');t.textContent=p.lab+': '+fmt(p.raw)+' '+r.unit;c.append(t);
+    if(i===0||i===pts.length-1)add('text',{x:X(p.x),y:Y(p.y)-7,'text-anchor':i?'end':'start','font-size':10.5,'font-weight':700,fill:'var(--ink)'},fmt(p.y));});
+  [pts[0],pts[pts.length-1]].forEach((p,i)=>add('text',{x:X(p.x),y:H-7,'text-anchor':i?'end':'start','font-size':9.5,fill:'var(--mute)'},p.lab));
+  return h('div',{class:'chart'},h('h4',{},r.name,h('span',{class:'unit'},r.unit)),h('div',{class:'r'},'Reference '+r.ref),s);}
+function labsView(sub,arg){const list=byCat('lab');const wrap=h('div',{},subTabs([['summary','Summary'],['date','By date'],['type','By test type']],sub,'labs'));
+  if(sub==='summary'){wrap.append(card('Latest results (19 and 21/12/2026)',ul([
+    '<b>21/12 (El Safa Hospital):</b> WBC 29.6 thousand (segmented 86%, band forms 8%, myelocytes 1%, lymphocytes 3%); Hb 12.9; platelets 302 thousand; sodium 125 mmol/l; potassium 4.1; creatinine 0.59; AST 23; CRP 21.1; INR 0.90; PTT 26; troponin I 0.076 ng/ml (reference up to 0.034); CK-MB 14.',
+    '<b>19/12:</b> Hb 12.7; WBC 24.16 thousand (neutrophils 95%, lymphocytes 2%, absolute 483); platelets 266 thousand; albumin 2.8 g/dl; total protein 5.9; AST 21; ALT 44; bilirubin 0.7; creatinine 0.9; urea 55; sodium 130.3; potassium 4.04; calcium 2.46 mmol/l; CRP 24.8.',
+    '<b>19/12 blood gases:</b> pH 7.451, pCO2 33.4, pO2 62.6 mmHg, O2 saturation 93.2% (sample site and inspired oxygen not stated).',
+    '<b>15/12:</b> TSH 0.13 uIU/ml (3.7 on 27/11) with free T4 1.6 ng/dl; procalcitonin 0.25; troponin I negative.'])),
+    card('Key indicators by date',labTable(),h('div',{class:'note'},'Red = outside the reference range. * 07/12 (Badran Hospital): two result sets under one collection date. Neutrophils on 07/12 and 21/12 include band forms (8%). Scroll sideways on a phone.')),
+    h('h2',{class:'sechead'},'Trends'),h('div',{class:'charts'},L.rows.map(chart)),h('div',{class:'note'},'Green band = reference range. Dashed lines = chemotherapy (07/11), pembrolizumab (28/11), hospital admission (07/12). Hover or tap a point for its value.'));}
+  else if(sub==='date'){const dates=[...new Set(list.map(d=>d.d))].sort((a,b)=>key(b)-key(a));const cur=arg&&dates.includes(arg.replace(/-/g,'/'))?arg.replace(/-/g,'/'):null;
+    wrap.append(h('div',{class:'chips'},h('button',{class:cur?'':'on',onclick:()=>go('labs-date')},'All dates'),dates.map(d=>h('button',{class:d===cur?'on':'',onclick:()=>go('labs-date-'+d.replace(/\//g,'-'))},d.slice(0,5)))),...byDate(cur?list.filter(d=>d.d===cur):list));}
+  else{const types=['CBC','Liver','Kidney','Electrolytes','Inflammation','Coagulation','Thyroid','Diabetes','Cardiac markers','Blood gases','Hospital panel'];const slug=t=>t.toLowerCase().replace(/[^a-z]/g,'');const cur=types.find(t=>slug(t)===arg)||'CBC';
+    wrap.append(h('div',{class:'chips'},types.map(t=>h('button',{class:t===cur?'on':'',onclick:()=>go('labs-type-'+slug(t))},t+' ('+list.filter(d=>d.k.includes(t)).length+')'))),...byDate(list.filter(d=>d.k.includes(cur))));}
+  return wrap;}
+
+/* ---------- imaging ---------- */
+function sliceViewer(){let S=DATA.series[1],i=Math.floor(S.imgs.length*0.55);const img=h('img',{alt:'CT slice'});const n=h('div',{class:'n'});const range=h('input',{type:'range',min:0,step:1});
+  const show=()=>{const it=S.imgs[i];img.src=it.f;n.textContent=S.name+' '+it.k+' / '+S.n;range.max=S.imgs.length-1;range.value=i;S.imgs.slice(i+1,i+3).forEach(x=>{new Image().src=x.f});};
+  const step=d=>{i=Math.max(0,Math.min(S.imgs.length-1,i+d));show();};
+  range.oninput=()=>{i=+range.value;show();};
+  const btns=DATA.series.map(s=>h('button',{onclick:e=>{S=s;i=Math.floor(s.imgs.length/2);btns.forEach(b=>b.classList.remove('on'));e.target.classList.add('on');show();}},s.name+' ('+s.imgs.length+')'));btns[1].classList.add('on');
+  const stage=h('div',{class:'stage'},img);stage.addEventListener('wheel',e=>{e.preventDefault();step(e.deltaY>0?1:-1);},{passive:false});
+  let ty=null;stage.addEventListener('touchstart',e=>{ty=e.touches[0].clientX});stage.addEventListener('touchmove',e=>{const d=e.touches[0].clientX-ty;if(Math.abs(d)>14){step(d<0?1:-1);ty=e.touches[0].clientX;}});
+  window._viewerKey=e=>{if(!document.body.contains(img))return;if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();step(1);}if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();step(-1);}};
+  show();return h('div',{class:'viewer'},h('div',{class:'bar'},btns),stage,h('div',{class:'bar'},h('button',{onclick:()=>step(-1)},'\u2039 Prev'),range,h('button',{onclick:()=>step(1)},'Next \u203a'),n));}
+function imagingView(sub){const wrap=h('div',{},subTabs([['ct','CT neck and chest 21/12'],['pet','PET/CT 01/11'],['mri','MRI 19/10']],sub,'imaging'));
+  if(sub==='ct'){const all=byCat('ct');const rep=all.filter(d=>/Page/.test(d.t)),films=all.filter(d=>/film/.test(d.t)),sheets=all.filter(d=>/images/.test(d.t));
+    wrap.append(card('CT neck and chest with contrast, 21/12/2026 (Alfa Scan)',ul([
+      '<b>Tongue:</b> large heterogeneously enhancing infiltrative mass centered on the left side of the tongue, filling the oral cavity and effacing the oropharyngeal air column; infiltration of the floor of mouth muscles with extension to the left submandibular space; mural thickening of the hypopharynx and supraglottic larynx. Opinion: likely neoplastic.',
+      '<b>Nodes:</b> enlarged amalgamated left cervical, submandibular, submental and supraclavicular nodes with necrotic cores, largest 4.8 x 3.7 cm, compressing the left internal jugular vein. Opinion: likely metastatic. (PET/CT 01/11: bilateral nodes up to 1.2 cm.)',
+      '<b>Chest:</b> bilateral lower-lobe subsegmental consolidation, likely inflammatory; 6 mm lingular nodule and a smaller right lower-lobe nodule, for follow-up.',
+      '<b>Upper abdomen:</b> hypodense hepatic focal lesions in segments III and V and a geographic hypodense area in segment IVb, not characterised.',
+      '<b>After the CT:</b> the surgeon reviewed the images; resection is not achievable and surgery is not planned (reported by the family, 23/12).'])),
+      h('h2',{class:'sechead'},'Neck images'),sliceViewer(),h('div',{class:'note'},'Soft-tissue window. Axial: all 40 slices. Sagittal: slices 3 - 26, then every second slice to 40. Coronal: every second slice. Scroll, swipe sideways, drag the slider or use the arrow keys. Screen captures from the online viewer, for orientation only.'),
+      h('h2',{class:'sechead'},'Report'),docGrid(rep),h('h2',{class:'sechead'},'Films'),docGrid(films),h('h2',{class:'sechead'},'Contact sheets'),docGrid(sheets));}
+  else if(sub==='pet'){wrap.append(card('PET/CT whole body, 01/11/2026 (El Masa Scan)',ul(['Tongue mass, SUVmax 15.6: active tumour biology.','Bilateral submandibular and upper deep cervical nodes up to 1.2 cm, SUVmax 12.4: regional nodal involvement.','No distant disease. Stage IVA.'])),docGrid(byCat('pet')));}
+  else{wrap.append(card('MRI neck and nasopharynx with contrast, 19/10/2026',ul(['Mass 3.4 x 2.4 cm, left lateral tongue, anterior two-thirds.'])),docGrid(byCat('mri')));}
+  return wrap;}
+
+/* ---------- other sections ---------- */
+const MILE=[
+ ['About 18/10','dx','Tumour first noticed','Ulcer on the left side of the tongue (date approximate).'],
+ ['19/10/2026','dx','MRI neck with contrast','Mass 3.4 x 2.4 cm, left lateral tongue, anterior two-thirds.','imaging-mri'],
+ ['26/10/2026','dx','First visit to the surgeon','CBC and coagulation profile the same day.'],
+ ['27/10/2026','dx','Punch biopsy','Received by the laboratory 27/10. Acantholytic squamous cell carcinoma, grade II-III.','pathology'],
+ ['01/11/2026','dx','PET/CT whole body','Tongue mass SUVmax 15.6. Bilateral submandibular and upper deep cervical nodes up to 1.2 cm. No distant disease. Stage IVA.','imaging-pet'],
+ ['04/11/2026','dx','Immunohistochemistry','PD-L1 (22C3) CPS = 100. p16 positive in 70% of tumour cells.','pathology'],
+ ['05/11/2026','dx','Cardiology evaluation','ECG and echocardiography before chemotherapy: EF 60%, no wall motion abnormality.','cardiology'],
+ ['07/11/2026','tx','Chemotherapy, cycle 1 (only cycle)','Docetaxel + cisplatin IV, then capecitabine 1500 mg twice daily for 7 days (08 - 14/11).','treatment'],
+ ['22/11/2026','ev','Diabetes detected','HbA1c 7.2%; glucose 332 - 380 mg/dl on corticosteroid.'],
+ ['28/11/2026','tx','Pembrolizumab 200 mg, single dose','Followed by a reaction regarded as allergic; not repeated.'],
+ ['Late 11 - early 12','ev','Progressive tongue swelling','Onset about 23 - 29/11 (family); increased until it compromised breathing.','photos'],
+ ['06 - 07/12/2026','ev','Hospital admission','Badran Hospital, for airway compromise.'],
+ ['08/12/2026','ev','Tracheostomy and gastrostomy','Tracheostomy tube (changed to size 8 on 19/12) and gastrostomy feeding tube.'],
+ ['21/12/2026','dx','CT neck and chest with contrast','Large infiltrative mass filling the oral cavity; left cervical necrotic nodes up to 4.8 x 3.7 cm; bilateral lower-lobe consolidation; lung nodule; hepatic focal lesions.','imaging-ct'],
+ ['After 21/12','ev','Surgical decision','Surgeon reviewed the CT: resection not achievable; surgery not planned. Referred for systemic treatment.']];
+const KIND={dx:'Diagnosis',tx:'Treatment',ev:'Event'};
+function overview(){return h('div',{},
+  h('p',{class:'lead'},'Stage IVA carcinoma of the tongue that has progressed. The CT of 21/12/2026 shows a mass filling the oral cavity with necrotic left cervical nodes; resection is not achievable.'),
+  h('div',{class:'two'},
+   card('Main milestones',h('ul',{class:'tl'},MILE.map(m=>h('li',{class:m[1]},h('div',{class:'when'},m[0]),h('div',{},h('div',{class:'what'},m[2],h('span',{class:'kind'},KIND[m[1]])),h('div',{class:'small'},m[3],m[4]?[' ',h('a',{class:'lnk',onclick:()=>go(m[4])},'Open')]:null)))))),
+   h('div',{},
+    card('At a glance',plainTable(['',''],[['Histology','Acantholytic squamous cell carcinoma, grade II-III'],['Biomarkers','PD-L1 (22C3) CPS 100; p16 positive in 70%'],['Treatment so far','One cycle docetaxel + cisplatin + capecitabine (07/11); one dose pembrolizumab 200 mg (28/11)'],['Weight','85 kg, 175 cm on 05/11; not measured since']])),
+    card('Other relevant history',ul([
+    'Coronary artery disease with previous stent; on aspirin and bisoprolol.',
+    'Echocardiography 21/12 (bedside): EF 62%, hypokinesia of the basal and mid inferior and inferolateral walls, grade I diastolic dysfunction. On 05/11: EF 60%, no wall motion abnormality. Troponin I 21/12: 0.076 ng/ml (reference up to 0.034).',
+    'Diabetes detected 22/11 (HbA1c 7.2%); home glucose 130 - 160 mg/dl on dexamethasone without glucose-lowering drugs (14/12).',
+    'Dexamethasone since about 11/11 (tapering course to 29/11, then 8 mg IV three times daily from admission).',
+    'Pain has decreased markedly since admission; tramadol was never taken.'])),
+    card('Latest laboratory results',ul(['21/12: WBC 29.6 thousand with band forms 8%; Hb 12.9; platelets 302 thousand; sodium 125; creatinine 0.59; CRP 21.1; troponin I 0.076.','19/12: albumin 2.8 g/dl; total protein 5.9; urea 55; ALT 44; calcium 2.46 mmol/l.']),h('div',{class:'note'},h('a',{class:'lnk',onclick:()=>go('labs-summary')},'Full table and trends'))))));}
+function pathology(){return h('div',{},card('Pathology and immunohistochemistry (Dr. Elia Anis Labs)',ul(['<b>Punch biopsy, left tongue ulcer</b> (received 27/10/2026): acantholytic squamous cell carcinoma, grade II-III.','<b>PD-L1 (22C3), 04/11/2026:</b> combined positive score (CPS) = 100, positive.','<b>p16, 04/11/2026:</b> nuclear and cytoplasmic staining in 70% of tumour cells.'])),docGrid(byCat('path')));}
+function cardiology(){return h('div',{},card('Echocardiography: before chemotherapy and now',plainTable(['','05/11/2026 (DarAlQalb)','21/12/2026 (El Safa, bedside)'],[
+  ['<b>Ejection fraction</b>','60%','62%'],['<b>Wall motion</b>','No abnormality at rest','Hypokinesia, basal and mid inferior and inferolateral walls'],['<b>Diastolic function</b>','Normal','Grade I dysfunction'],['<b>Mitral valve</b>','Normal','Mildly sclerotic, mild regurgitation'],['<b>Left atrium</b>','3.5 cm','4.4 cm'],['<b>Septum / posterior wall</b>','0.9 / 0.8 cm','1.2 / 1.1 cm'],['<b>Tricuspid valve</b>','Mild incompetence','Mild regurgitation, PASP 28 mmHg'],['<b>Conclusion</b>','No significant abnormality','SWMA, IHD, diastolic dysfunction, dilated LA, mild MR']]),
+  h('div',{class:'note'},'Coronary artery disease with previous stent. Troponin I 0.076 ng/ml on 21/12 (reference up to 0.034); CK-MB 14 U/l. The two studies were done by different operators; the second was a bedside study.')),byDate(byCat('cardio')));}
+function treatment(sub){const wrap=h('div',{},subTabs([['current','Current medication'],['nutrition','Nutrition'],['oncology','Oncology treatment'],['pain','Pain prescriptions']],sub,'treatment'));
+  if(sub==='current')wrap.append(card('Current medication (as reported 20/12/2026)',plainTable(['Drug','Dose and route','Frequency','Note'],[
+   ['<b>Meropenem (Meronem)</b>','IV','Every 8 hours','Started after the culture of tracheostomy secretions (day 4 on 20/12), replacing piperacillin-tazobactam (from 14/12).'],
+   ['<b>Dexamethasone</b>','8 mg IV','Three times daily (24 mg/day)','On corticosteroid since about 11/11.'],
+   ['<b>Paracetamol</b>','1 g IV','Up to four times daily','Guided by pain score; need is now lower.'],
+   ['<b>Omeprazole</b>','40 mg via gastrostomy','Once daily',''],['<b>Bisoprolol</b>','2.5 mg via gastrostomy','Once daily','Coronary stent.'],['<b>Aspirin (Aspocid, plain)</b>','100 mg via gastrostomy','Once daily','Coronary stent.'],['<b>Budesonide + ipratropium</b>','Nebulised','Four times daily','']]),
+   h('div',{class:'note'},'Not currently given: atorvastatin 80 mg and metformin. Levofloxacin 500 mg daily was given 11 - 15/12. All oral medication goes through the gastrostomy tube.')));
+  else if(sub==='nutrition')wrap.append(card('Nutrition plan via gastrostomy, 19 - 25/12/2026',plainTable(['Item','Details'],[
+   ['<b>Schedule</b>','Eight feeds, every 2 hours from 08:00 to 22:00, 200 - 250 ml each, given over 20 - 30 minutes; head raised 30 - 45 degrees; secretions suctioned before each feed.'],
+   ['<b>Composition</b>','Six blended meals (200 ml each) and two supplement feeds (250 ml each): Impact Oral or Ensure with Fresubin Protein powder at 10:00; Ensure with Fresubin Protein powder at 18:00.'],
+   ['<b>Energy</b>','About 2,435 - 2,497 kcal per day (29 kcal/kg at 85 kg, the weight recorded on 05/11).'],
+   ['<b>Protein</b>','172 - 187 g per day (2.0 - 2.2 g/kg at 85 kg; current weight not measured).'],
+   ['<b>Fluids</b>','About 3.2 litres per day: 250 ml four times between feeds (oral rehydration solution at 09:00 and 17:00, water or light green tea at 13:00, water at 21:00), plus 30 ml water before and after each feed.'],
+   ['<b>Laboratory</b>','Albumin 2.8 g/dl and total protein 5.9 g/dl on 19/12 (albumin 3.4 on 15/12, 3.84 on 05/11). Urea 55 mg/dl. Sodium 125 mmol/l on 21/12.']])));
+  else if(sub==='oncology')wrap.append(card('Oncology treatment to date',plainTable(['Date','Treatment','Details'],[
+   ['07/11/2026','<b>Chemotherapy, cycle 1</b>','Docetaxel + cisplatin IV, then capecitabine 1500 mg twice daily for 7 days (08 - 14/11). Only cycle given.'],
+   ['28/11/2026','<b>Pembrolizumab 200 mg</b>','Single dose. Followed by a reaction regarded as allergic; not to be repeated.'],
+   ['After 21/12/2026','<b>Surgery</b>','Not planned: resection not achievable on CT of 21/12.']]),
+   h('div',{class:'note'},'Supportive drugs around chemotherapy included a dexamethasone course from about 11/11 tapering to 29/11.')));
+  else wrap.append(card('Pain prescriptions',ul(['Two pain prescriptions (29/11 and 03/12). Neither was followed for more than one day, and tramadol was never taken.','All of these drugs were stopped on hospital admission. Pain is now much lower.'])),docGrid(byCat('rx')));
+  return wrap;}
+function photosView(arg){const P=DATA.photos;const dates=[...new Set(P.map(p=>p.d))];const cur=arg&&dates.includes(arg.replace(/-/g,'/'))?arg.replace(/-/g,'/'):null;const list=(cur?P.filter(p=>p.d===cur):P).map(p=>({...p,t:p.d+(p.n?'  -  '+p.n:'')}));
+  return h('div',{},card('Tongue over time',h('div',{class:'small mute'},'Family photographs, cropped to the mouth. Chemotherapy 07/11; pembrolizumab 28/11; admission 06 - 07/12; tracheostomy and gastrostomy 08/12; CT 21/12. Dates as recorded by the family.')),
+   h('div',{class:'chips'},h('button',{class:cur?'':'on',onclick:()=>go('photos')},'All dates'),dates.map(d=>h('button',{class:d===cur?'on':'',onclick:()=>go('photos-'+d.replace(/\//g,'-'))},d.slice(0,5)))),
+   h('div',{class:'grid photos'},list.map((p,i)=>h('button',{class:'doc',onclick:()=>openLB(list,i)},h('div',{class:'th',style:`background-image:url("${p.f}")`}),h('div',{class:'cap'},h('div',{class:'ti'},p.d),h('div',{class:'so'},p.n||'\u00a0'))))));}
+function allDocs(){const names={lab:'Laboratory',ct:'CT',pet:'PET/CT',mri:'MRI',path:'Pathology',cardio:'Cardiology',rx:'Prescription'};const sorted=[...docs].sort((a,b)=>key(a.d)-key(b.d));const body=h('tbody');
+  const draw=q=>{body.innerHTML='';const list=sorted.filter(d=>!q||(d.t+' '+d.d+' '+d.s+' '+names[d.c]).toLowerCase().includes(q));list.forEach((d,i)=>body.append(h('tr',{style:'cursor:pointer',onclick:()=>openLB(list,i)},h('td',{},d.d),h('td',{},names[d.c]),h('td',{},d.t),h('td',{class:'mute'},d.s))));};
+  draw('');return h('div',{},h('input',{class:'search',type:'search',placeholder:'Filter: CBC, 19/12, echo, CT...',oninput:e=>draw(e.target.value.trim().toLowerCase())}),h('div',{class:'tw'},h('table',{class:'plain'},h('thead',{},h('tr',{},['Date','Type','Document','Source'].map(x=>h('th',{},x)))),body)),h('div',{class:'note'},docs.length+' documents, oldest first. Tap a row to open it.'));}
+
+/* ---------- router ---------- */
+const SECTIONS=[['overview','Overview'],['labs','Laboratory'],['imaging','Imaging'],['pathology','Pathology'],['cardiology','Cardiology'],['treatment','Treatment'],['photos','Tongue photos'],['documents','All documents']];
+const DEF={labs:'summary',imaging:'ct',treatment:'current'};
+function go(p){location.hash='#'+p;}
+function render(){const P=location.hash.replace(/^#/,'').split('-');const sec=P[0]||'overview';const sub=sec==='photos'?(P.length>1?P.slice(1).join('-'):undefined):P[1];const arg=P.length>2?P.slice(2).join('-'):undefined;const s=SECTIONS.some(x=>x[0]===sec)?sec:'overview';window._viewerKey=null;
+  const nav=$('#nav');nav.innerHTML='';const CNT={labs:byCat('lab').length,imaging:byCat('ct').length+byCat('pet').length+byCat('mri').length,pathology:byCat('path').length,cardiology:byCat('cardio').length,photos:DATA.photos.length,documents:docs.length};SECTIONS.forEach(([id,label])=>{const b=h('button',{class:id===s?'on':'',onclick:()=>go(id)},label,CNT[id]?h('span',{},CNT[id]):null);nav.append(b);if(id===s&&innerWidth<=880)setTimeout(()=>b.scrollIntoView({inline:'center',block:'nearest'}),0);});
+  const app=$('#app');app.innerHTML='';const v={overview:()=>overview(),labs:()=>labsView(sub||DEF.labs,arg),imaging:()=>imagingView(sub||DEF.imaging),pathology,cardiology,treatment:()=>treatment(sub||DEF.treatment),photos:()=>photosView(sub),documents:allDocs}[s]();app.append(v);window.scrollTo(0,0);}
+window.addEventListener('hashchange',render);render();
+</script>
+</body>
+</html>
