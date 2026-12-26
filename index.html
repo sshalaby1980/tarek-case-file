@@ -129,6 +129,51 @@ main>div>h2,.sechead{padding-bottom:8px;border-bottom:1px solid var(--ink);margi
 #lb.zoom .body{justify-content:flex-start}
 input.search{width:100%;max-width:380px;padding:8px 12px;border:1px solid var(--ink);border-radius:0;background:var(--paper);color:var(--ink);font:inherit;margin-bottom:16px}
 
+/* overview */
+.ov .lead{margin-bottom:22px}
+.sechead.first{margin-top:0}
+.strip{overflow-x:auto;padding:6px 0 0}
+.strip svg{display:block;width:100%;min-width:720px;height:auto;font-family:var(--sans)}
+.strip a{cursor:pointer}.strip a:hover text{fill:var(--teal-d);text-decoration:underline}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;margin:6px 0 30px;align-items:center}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;display:inline-block}
+.legend .dx i{background:var(--teal);border-radius:50%}.legend .tx i{background:var(--amber)}.legend .ev i{background:var(--bad);transform:rotate(45deg) scale(.85)}
+.ov .two{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:44px}
+.ov .two>div>.sechead:first-child,.ov .two>div>.card:first-child>h2{margin-top:0}
+.phase{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 2px;padding:5px 10px;background:var(--tint);border-left:3px solid var(--teal)}
+.phase:first-child{margin-top:12px}
+.phase.tx{border-left-color:var(--amber)}.phase.ev{border-left-color:var(--bad)}
+.phase h3{margin:0;font:600 13.5px/1.4 var(--sans)}
+.phase span{font-size:12px;color:var(--mute)}
+.ms{display:grid;grid-template-columns:92px 22px minmax(0,1fr);scroll-margin-top:80px;transition:background .4s}
+.ms.hit{background:#fff6d6}
+.ms .when{padding:12px 0 0;text-align:right}
+.ms .when b{display:block;font-weight:600;font-size:14px}
+.ms .when span{font-size:11.5px;color:var(--mute)}
+.ms .rail{position:relative}
+.ms .rail:before{content:"";position:absolute;left:10px;top:0;bottom:0;width:1px;background:var(--rule)}
+.ms .rail i{position:absolute;left:5px;top:17px;width:11px;height:11px;background:var(--teal);border-radius:50%;box-shadow:0 0 0 3px var(--paper)}
+.ms.tx .rail i{background:var(--amber);border-radius:0}
+.ms.ev .rail i{background:var(--bad);border-radius:0;transform:rotate(45deg) scale(.9)}
+.ms .body{padding:11px 0 13px 8px;border-bottom:1px solid var(--rule);min-width:0}
+.ms .ttl{font-weight:600;font-size:15px;line-height:1.35}
+.ms .key{display:inline-block;margin-left:10px;font:500 13px/1.5 var(--sans);color:var(--teal-d);background:var(--band);padding:0 7px;white-space:nowrap}
+.ms.tx .key{color:var(--amber);background:rgba(154,98,0,.10)}.ms.ev .key{color:var(--bad);background:rgba(179,38,30,.08)}
+.ms .txt{font-size:13.5px;margin-top:2px;max-width:62ch}
+.ms .src{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+.thumb{width:46px;height:58px;border:1px solid var(--rule);background:#fff center top/cover no-repeat;cursor:zoom-in;padding:0;border-radius:1px}
+.thumb:hover{border-color:var(--ink)}
+.ms .src .lnk{font-size:12.5px;margin-left:4px}
+.pstrip{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:2px}
+.pt{aspect-ratio:1/1;border:0;background:#000 center/cover no-repeat;cursor:zoom-in;position:relative;padding:0}
+.pt span{position:absolute;left:0;bottom:0;background:rgba(0,0,0,.72);color:#fff;font-size:12px;padding:1px 6px}
+table.klabs td{padding:5px 10px}
+table.klabs td:first-child{position:static}
+table.klabs td:nth-child(2){font-weight:600;font-size:14.5px}
+.spark{width:84px;height:24px;display:block;margin-left:auto}
+@media (max-width:880px){.ov .two{grid-template-columns:1fr;gap:8px}.ms{grid-template-columns:70px 20px minmax(0,1fr)}.ms .when b{font-size:13px}.ms .key{margin-left:0;display:table;margin-top:3px}}
+
 @media (max-width:880px){
  .band{padding:14px 16px 0}.band h1{font-size:23px}
  .band dl{grid-template-columns:1fr 1fr}.band dl div{border-right:0;margin-right:0;border-bottom:1px solid var(--rule)}.band dl div:nth-last-child(-n+1){border-bottom:0}
@@ -247,36 +292,71 @@ function imagingView(sub){const wrap=h('div',{},subTabs([['ct','CT neck and ches
   return wrap;}
 
 /* ---------- other sections ---------- */
+const day0=+new Date('2026-10-18');
 const MILE=[
- ['About 18/10','dx','Tumour first noticed','Ulcer on the left side of the tongue (date approximate).'],
- ['19/10/2026','dx','MRI neck with contrast','Mass 3.4 x 2.4 cm, left lateral tongue, anterior two-thirds.','imaging-mri'],
- ['26/10/2026','dx','First visit to the surgeon','CBC and coagulation profile the same day.'],
- ['27/10/2026','dx','Punch biopsy','Received by the laboratory 27/10. Acantholytic squamous cell carcinoma, grade II-III.','pathology'],
- ['01/11/2026','dx','PET/CT whole body','Tongue mass SUVmax 15.6. Bilateral submandibular and upper deep cervical nodes up to 1.2 cm. No distant disease. Stage IVA.','imaging-pet'],
- ['04/11/2026','dx','Immunohistochemistry','PD-L1 (22C3) CPS = 100. p16 positive in 70% of tumour cells.','pathology'],
- ['05/11/2026','dx','Cardiology evaluation','ECG and echocardiography before chemotherapy: EF 60%, no wall motion abnormality.','cardiology'],
- ['07/11/2026','tx','Chemotherapy, cycle 1 (only cycle)','Docetaxel + cisplatin IV, then capecitabine 1500 mg twice daily for 7 days (08 - 14/11).','treatment'],
- ['22/11/2026','ev','Diabetes detected','HbA1c 7.2%; glucose 332 - 380 mg/dl on corticosteroid.'],
- ['28/11/2026','tx','Pembrolizumab 200 mg, single dose','Followed by a reaction regarded as allergic; not repeated.'],
- ['Late 11 - early 12','ev','Progressive tongue swelling','Onset about 23 - 29/11 (family); increased until it compromised breathing.','photos'],
- ['06 - 07/12/2026','ev','Hospital admission','Badran Hospital, for airway compromise.'],
- ['08/12/2026','ev','Tracheostomy and gastrostomy','Tracheostomy tube (changed to size 8 on 19/12) and gastrostomy feeding tube.'],
- ['21/12/2026','dx','CT neck and chest with contrast','Large infiltrative mass filling the oral cavity; left cervical necrotic nodes up to 4.8 x 3.7 cm; bilateral lower-lobe consolidation; lung nodule; hepatic focal lesions.','imaging-ct'],
- ['After 21/12','ev','Surgical decision','Surgeon reviewed the CT: resection not achievable; surgery not planned. Referred for systemic treatment.']];
+ {d:'2026-10-18',when:'About 18/10',k:'dx',ph:0,s:'Noticed',t:'Tumour first noticed',x:'Ulcer on the left side of the tongue (date approximate).'},
+ {d:'2026-10-19',when:'19/10',k:'dx',ph:0,s:'MRI',t:'MRI neck with contrast',key:'3.4 x 2.4 cm',x:'Mass in the left lateral tongue, anterior two-thirds.',go:'imaging-mri',docs:()=>byCat('mri')},
+ {d:'2026-10-26',when:'26/10',k:'dx',ph:0,t:'First visit to the surgeon',x:'CBC and coagulation profile the same day.'},
+ {d:'2026-10-27',when:'27/10',k:'dx',ph:0,s:'Biopsy',t:'Punch biopsy',key:'SCC, grade II-III',x:'Acantholytic squamous cell carcinoma. Received by the laboratory 27/10.',go:'pathology',docs:()=>byCat('path').slice(0,1)},
+ {d:'2026-11-01',when:'01/11',k:'dx',ph:0,s:'PET/CT',t:'PET/CT whole body',key:'Stage IVA',x:'Tongue SUVmax 15.6. Bilateral submandibular and upper deep cervical nodes up to 1.2 cm. No distant disease.',go:'imaging-pet',docs:()=>byCat('pet')},
+ {d:'2026-11-04',when:'04/11',k:'dx',ph:0,t:'Immunohistochemistry',key:'PD-L1 CPS 100, p16 +',x:'PD-L1 (22C3) combined positive score 100. p16 positive in 70% of tumour cells.',go:'pathology',docs:()=>byCat('path').slice(1)},
+ {d:'2026-11-05',when:'05/11',k:'dx',ph:0,t:'Cardiology evaluation',key:'EF 60%',x:'ECG and echocardiography before chemotherapy; no wall motion abnormality. Previous coronary stent.',go:'cardiology',docs:()=>byCat('cardio').filter(d=>d.d==='05/11/2026').slice(0,3)},
+ {d:'2026-11-07',when:'07/11',k:'tx',ph:1,s:'Chemo',t:'Chemotherapy, cycle 1',key:'Only cycle given',x:'Docetaxel + cisplatin IV, then capecitabine 1500 mg twice daily for 7 days (08 - 14/11).',go:'treatment-oncology'},
+ {d:'2026-11-22',when:'22/11',k:'ev',ph:1,t:'Diabetes detected',key:'HbA1c 7.2%',x:'Glucose 332 - 380 mg/dl while on corticosteroid.'},
+ {d:'2026-11-28',when:'28/11',k:'tx',ph:1,s:'Pembro',t:'Pembrolizumab 200 mg',key:'Single dose',x:'Followed by a reaction regarded as allergic; not repeated.',go:'treatment-oncology'},
+ {d:'2026-11-29',sd:'2026-12-02',when:'Late 11 - early 12',k:'ev',ph:2,s:'Swelling',t:'Progressive tongue swelling',x:'Onset about 23 - 29/11 by the family\'s account; increased until it compromised breathing.',go:'photos'},
+ {d:'2026-12-06',when:'06 - 07/12',k:'ev',ph:2,s:'Admission',t:'Hospital admission',x:'Badran Hospital, for airway compromise.'},
+ {d:'2026-12-08',when:'08/12',k:'ev',ph:2,s:'Trach + PEG',t:'Tracheostomy and gastrostomy',x:'Tracheostomy tube (changed to size 8 on 19/12) and gastrostomy feeding tube.'},
+ {d:'2026-12-21',when:'21/12',k:'dx',ph:3,s:'CT',t:'CT neck and chest with contrast',key:'Nodes 4.8 x 3.7 cm',x:'Infiltrative mass filling the oral cavity; left cervical necrotic nodes; bilateral lower-lobe consolidation; 6 mm lung nodule; hepatic focal lesions.',go:'imaging-ct',docs:()=>byCat('ct').filter(d=>/Page/.test(d.t))},
+ {d:'2026-12-23',when:'After 21/12',k:'ev',ph:3,t:'Surgical decision',key:'Not resectable',x:'The surgeon reviewed the CT: resection is not achievable and surgery is not planned. Referred for systemic treatment.'}];
+const PHASE=[['Diagnosis and staging','dx'],['Systemic treatment','tx'],['Swelling and airway','ev'],['Restaging','dx']];
 const KIND={dx:'Diagnosis',tx:'Treatment',ev:'Event'};
-function overview(){return h('div',{},
+const dnum=d=>Math.round((+new Date(d)-day0)/864e5);
+function courseStrip(){const ns='http://www.w3.org/2000/svg';const W=1000,H=158,ml=18,mr=18,ay=86;const x0=day0-2*864e5,x1=+new Date('2026-12-26');const X=d=>ml+(+new Date(d)-x0)/(x1-x0)*(W-ml-mr);
+  const s=document.createElementNS(ns,'svg');s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.setAttribute('role','img');s.setAttribute('aria-label','Course of illness from 18 October to 23 December 2026');
+  const add=(tag,a,txt)=>{const e=document.createElementNS(ns,tag);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;s.append(e);return e;};
+  const col={dx:'var(--teal)',tx:'var(--amber)',ev:'var(--bad)'};
+  const ends=['2026-10-16','2026-11-06','2026-11-28T12:00','2026-12-20','2026-12-26'];
+  PHASE.forEach((p,i)=>{const a=X(ends[i]),b=X(ends[i+1]);add('rect',{x:a,y:ay+14,width:b-a-3,height:5,fill:col[p[1]],opacity:.85});add('text',{x:a,y:ay+35,'font-size':12.5,fill:'var(--mute)'},p[0]);});
+  add('line',{x1:ml,x2:W-mr,y1:ay,y2:ay,stroke:'var(--ink)','stroke-width':1});
+  [['2026-10-18','18 Oct'],['2026-11-01','1 Nov'],['2026-11-15','15 Nov'],['2026-12-01','1 Dec'],['2026-12-15','15 Dec']].forEach(([d,l])=>{add('line',{x1:X(d),x2:X(d),y1:ay+19,y2:ay+25,stroke:'var(--mute)','stroke-width':1});add('text',{x:X(d),y:ay+62,'text-anchor':'middle','font-size':11.5,fill:'var(--mute)'},l);});
+  const levels=[];MILE.filter(m=>m.s).forEach(m=>{const x=X(m.sd||m.d),w=m.s.length*7.4+10;let lv=0;while(levels[lv]!=null&&levels[lv]>x-w/2-4)lv++;levels[lv]=x+w/2;const y=ay-18-lv*22;
+    add('line',{x1:x,x2:x,y1:ay-6,y2:y+5,stroke:'var(--rule)','stroke-width':1});
+    const g=document.createElementNS(ns,'a');g.setAttribute('href','#m-'+m.d);g.addEventListener('click',e=>{e.preventDefault();const el=document.getElementById('m-'+m.d);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('hit');setTimeout(()=>el.classList.remove('hit'),1600);}});s.append(g);
+    const t=document.createElementNS(ns,'text');t.setAttribute('x',x);t.setAttribute('y',y);t.setAttribute('text-anchor','middle');t.setAttribute('font-size',13.5);t.setAttribute('font-weight',600);t.setAttribute('fill','var(--ink)');t.textContent=m.s;g.append(t);
+    const mk=m.k==='tx'?add('rect',{x:x-5,y:ay-5,width:10,height:10,fill:col.tx}):m.k==='ev'?add('rect',{x:x-5,y:ay-5,width:10,height:10,fill:col.ev,transform:`rotate(45 ${x} ${ay})`}):add('circle',{cx:x,cy:ay,r:5.5,fill:col.dx});mk.setAttribute('stroke','var(--paper)');mk.setAttribute('stroke-width',1.5);});
+  return h('div',{class:'strip'},s);}
+function spark(r){const pts=r.v.map((v,i)=>v==null?null:[+new Date(L.dates[i]),mean(v)]).filter(Boolean);const ns='http://www.w3.org/2000/svg';const s=document.createElementNS(ns,'svg');s.setAttribute('viewBox','0 0 84 24');s.setAttribute('class','spark');if(pts.length<2)return s;
+  const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);const lo=Math.min(...ys,r.lo),hi=Math.max(...ys,r.hi);const X=v=>3+(v-xs[0])/(xs[xs.length-1]-xs[0]||1)*78,Y=v=>21-(v-lo)/(hi-lo||1)*18;
+  const band=document.createElementNS(ns,'rect');band.setAttribute('x',0);band.setAttribute('width',84);band.setAttribute('y',Y(r.hi));band.setAttribute('height',Math.max(1,Y(r.lo)-Y(r.hi)));band.setAttribute('fill','var(--band)');s.append(band);
+  const pl=document.createElementNS(ns,'polyline');pl.setAttribute('points',pts.map(p=>X(p[0])+','+Y(p[1])).join(' '));pl.setAttribute('fill','none');pl.setAttribute('stroke','var(--ink)');pl.setAttribute('stroke-width',1.4);s.append(pl);
+  const c=document.createElementNS(ns,'circle');c.setAttribute('cx',X(xs[xs.length-1]));c.setAttribute('cy',Y(ys[ys.length-1]));c.setAttribute('r',2.6);c.setAttribute('fill',isBad(ys[ys.length-1],r)?'var(--bad)':'var(--teal)');s.append(c);return s;}
+function keyLabs(){const names=['Hemoglobin','WBC','Lymphocytes','Sodium','Albumin','Creatinine','CRP'];return h('div',{class:'tw'},h('table',{class:'klabs'},h('tbody',{},names.map(n=>{const r=L.rows.find(x=>x.name===n);let i=r.v.length-1;while(i>0&&r.v[i]==null)i--;const v=r.v[i];const bad=isBad(v,r);return h('tr',{},h('td',{},r.name,h('span',{class:'unit'},r.unit)),h('td',{class:bad?('bad'+(mean(v)>r.hi?' hi':' lo')):''},fmt(v)),h('td',{class:'ref'},L.labels[i]),h('td',{},spark(r)));}))));}
+function milestones(){const out=[];PHASE.forEach((p,pi)=>{const items=MILE.filter(m=>m.ph===pi);const first=items[0],last=items[items.length-1];
+  out.push(h('div',{class:'phase '+p[1]},h('h3',{},p[0]),h('span',{},'Day '+dnum(first.d)+(items.length>1?' to '+dnum(last.d):''))));
+  items.forEach(m=>{const docs=m.docs?m.docs():[];out.push(h('div',{class:'ms '+m.k,id:'m-'+m.d},
+    h('div',{class:'when'},h('b',{},m.when),h('span',{},'Day '+dnum(m.d))),
+    h('div',{class:'rail'},h('i',{})),
+    h('div',{class:'body'},h('div',{class:'ttl'},m.t,m.key?h('span',{class:'key'},m.key):null),h('div',{class:'txt'},m.x),
+      (docs.length||m.go)?h('div',{class:'src'},docs.map((d,i)=>h('button',{class:'thumb',title:d.t,'aria-label':'Open '+d.t,style:`background-image:url("${d.f}")`,onclick:()=>openLB(docs,i)})),m.go?h('a',{class:'lnk',onclick:()=>go(m.go)},docs.length?'Open section':'See details'):null):null)));});});
+  return h('div',{class:'mlist'},out);}
+function overview(){const P=DATA.photos;const pick=[P[0],P[4],P[5],P[P.length-2]].map(p=>({...p,t:p.d+(p.n?'  -  '+p.n:'')}));
+  return h('div',{class:'ov'},
   h('p',{class:'lead'},'Stage IVA carcinoma of the tongue that has progressed. The CT of 21/12/2026 shows a mass filling the oral cavity with necrotic left cervical nodes; resection is not achievable.'),
+  h('h2',{class:'sechead first'},'Course of illness'),courseStrip(),
+  h('div',{class:'legend'},h('span',{class:'dx'},h('i',{}),'Diagnosis and imaging'),h('span',{class:'tx'},h('i',{}),'Treatment'),h('span',{class:'ev'},h('i',{}),'Clinical event'),h('span',{class:'mute'},'Day 0 = 18/10/2026, when the tumour was first noticed. Tap a label to jump to it.')),
   h('div',{class:'two'},
-   card('Main milestones',h('ul',{class:'tl'},MILE.map(m=>h('li',{class:m[1]},h('div',{class:'when'},m[0]),h('div',{},h('div',{class:'what'},m[2],h('span',{class:'kind'},KIND[m[1]])),h('div',{class:'small'},m[3],m[4]?[' ',h('a',{class:'lnk',onclick:()=>go(m[4])},'Open')]:null)))))),
+   h('div',{},h('h2',{class:'sechead'},'Milestones'),milestones()),
    h('div',{},
-    card('At a glance',plainTable(['',''],[['Histology','Acantholytic squamous cell carcinoma, grade II-III'],['Biomarkers','PD-L1 (22C3) CPS 100; p16 positive in 70%'],['Treatment so far','One cycle docetaxel + cisplatin + capecitabine (07/11); one dose pembrolizumab 200 mg (28/11)'],['Weight','85 kg, 175 cm on 05/11; not measured since']])),
-    card('Other relevant history',ul([
-    'Coronary artery disease with previous stent; on aspirin and bisoprolol.',
-    'Echocardiography 21/12 (bedside): EF 62%, hypokinesia of the basal and mid inferior and inferolateral walls, grade I diastolic dysfunction. On 05/11: EF 60%, no wall motion abnormality. Troponin I 21/12: 0.076 ng/ml (reference up to 0.034).',
-    'Diabetes detected 22/11 (HbA1c 7.2%); home glucose 130 - 160 mg/dl on dexamethasone without glucose-lowering drugs (14/12).',
-    'Dexamethasone since about 11/11 (tapering course to 29/11, then 8 mg IV three times daily from admission).',
-    'Pain has decreased markedly since admission; tramadol was never taken.'])),
-    card('Latest laboratory results',ul(['21/12: WBC 29.6 thousand with band forms 8%; Hb 12.9; platelets 302 thousand; sodium 125; creatinine 0.59; CRP 21.1; troponin I 0.076.','19/12: albumin 2.8 g/dl; total protein 5.9; urea 55; ALT 44; calcium 2.46 mmol/l.']),h('div',{class:'note'},h('a',{class:'lnk',onclick:()=>go('labs-summary')},'Full table and trends'))))));}
+    card('Disease extent, at diagnosis and now',plainTable(['','October - November','21/12/2026'],[
+      ['<b>Primary</b>','3.4 x 2.4 cm, left lateral tongue (MRI 19/10)','Infiltrative mass filling the oral cavity; floor of mouth and left submandibular space involved'],
+      ['<b>Nodes</b>','Bilateral, up to 1.2 cm (PET/CT 01/11)','Left cervical to supraclavicular, necrotic, up to 4.8 x 3.7 cm'],
+      ['<b>Distant</b>','None on PET/CT','6 mm lingular nodule; hepatic focal lesions, not characterised'],
+      ['<b>Resection</b>','Planned after induction','Not achievable']])),
+    card('Tongue over time',h('div',{class:'pstrip'},pick.map((p,i)=>h('button',{class:'pt',onclick:()=>openLB(pick,i),style:`background-image:url("${p.f}")`,'aria-label':'Photograph '+p.d},h('span',{},p.d.slice(0,5))))),h('div',{class:'note'},h('a',{class:'lnk',onclick:()=>go('photos')},'All 13 photographs by date'))),
+    card('Condition now',plainTable(['',''],[
+      ['Airway','Tracheostomy, tube size 8 (changed 19/12)'],['Feeding','Gastrostomy; 8 feeds daily, about 2,450 kcal and 180 g protein'],['Infection','Bilateral lower-lobe consolidation on CT; meropenem since about 17/12 after culture; WBC 29.6 with band forms 8%'],['Heart','Previous stent. Bedside echo 21/12: EF 62%, new inferior and inferolateral hypokinesia; troponin I 0.076'],['Steroid','Dexamethasone 8 mg IV three times daily; on corticosteroid since about 11/11'],['Glucose','Diabetes detected 22/11; home readings 130 - 160 mg/dl'],['Pain','Much lower since admission; paracetamol only'],['Weight','85 kg on 05/11; not measured since']])),
+    card('Key laboratory values, latest',keyLabs(),h('div',{class:'note'},'Line = trend since October; band = reference range. ',h('a',{class:'lnk',onclick:()=>go('labs-summary')},'Full table and charts'))))));}
 function pathology(){return h('div',{},card('Pathology and immunohistochemistry (Dr. Elia Anis Labs)',ul(['<b>Punch biopsy, left tongue ulcer</b> (received 27/10/2026): acantholytic squamous cell carcinoma, grade II-III.','<b>PD-L1 (22C3), 04/11/2026:</b> combined positive score (CPS) = 100, positive.','<b>p16, 04/11/2026:</b> nuclear and cytoplasmic staining in 70% of tumour cells.'])),docGrid(byCat('path')));}
 function cardiology(){return h('div',{},card('Echocardiography: before chemotherapy and now',plainTable(['','05/11/2026 (DarAlQalb)','21/12/2026 (El Safa, bedside)'],[
   ['<b>Ejection fraction</b>','60%','62%'],['<b>Wall motion</b>','No abnormality at rest','Hypokinesia, basal and mid inferior and inferolateral walls'],['<b>Diastolic function</b>','Normal','Grade I dysfunction'],['<b>Mitral valve</b>','Normal','Mildly sclerotic, mild regurgitation'],['<b>Left atrium</b>','3.5 cm','4.4 cm'],['<b>Septum / posterior wall</b>','0.9 / 0.8 cm','1.2 / 1.1 cm'],['<b>Tricuspid valve</b>','Mild incompetence','Mild regurgitation, PASP 28 mmHg'],['<b>Conclusion</b>','No significant abnormality','SWMA, IHD, diastolic dysfunction, dilated LA, mild MR']]),
