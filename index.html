@@ -180,13 +180,14 @@ table.klabs td:nth-child(2){font-weight:600;font-size:14.5px}
 .latest{border-left:3px solid var(--teal);background:var(--tint);padding:12px 16px 10px;margin:0 0 30px}
 .latest h2{font:600 14px/1.3 var(--sans);letter-spacing:0;margin:0 0 6px}
 .latest>ul{margin:0;padding:0;list-style:none}
-.latest>ul>li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:0 8px;padding:2px 0;font-size:14.5px}
+.latest>ul>li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:0 8px;padding:2px 0;font-size:14.5px}
 .latest time{color:var(--mute);font-size:13.5px;padding-top:1px}
 .latest summary{display:inline-block;cursor:pointer;list-style:none;margin-top:8px;padding:5px 14px;border:1px solid var(--teal);color:var(--teal-d);background:var(--paper);font-size:13.5px;font-weight:500}
 .latest summary::-webkit-details-marker{display:none}
 .latest summary:after{content:"More"}.latest details[open] summary:after{content:"Less"}
 .latest details>div{margin-top:12px}.latest h3{margin:14px 0 2px}
-.latest .lnk{font-size:13.5px}
+.latest .lnk{font-size:13.5px;margin-left:4px}
+.latest .src{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0 10px}
 @media (max-width:880px){.ms summary{grid-template-columns:16px minmax(0,1fr);gap:2px 8px}.ms .when{grid-column:2;grid-row:1;font-size:12.5px}.ms summary i{grid-row:1/3;grid-column:1}.ms .ttl{grid-column:2}.ms .key{grid-column:2;justify-self:start;margin-top:2px}.ms .body{padding-left:28px}.ov .lead{margin-bottom:22px}}
 
 @media (max-width:880px){
@@ -366,16 +367,20 @@ function milestones(){const out=[];PHASE.forEach((p,pi)=>{const items=MILE.filte
 /* Latest updates: `lines` = at most two, covering the last two days; `more` = shown behind the More button */
 const LATEST={
   lines:[
-    ['28/12','Calcium result sent to the doctor; further blood tests requested, results pending.'],
-    ['27/12','Calcium high at 3.02 mmol/l (2.46 on 19/12). Second CT opinion received.']],
+    ['28/12','Calcium high at 3.02 mmol/l (2.46 on 19/12); further blood tests requested, results pending.'],
+    ['26-27/12','Surgeon: pathology confirmation requested. Medical oncologist: CF + immunotherapy suggested.']],
   more:[
-    ['28/12/2026',['<b>Tests requested by the doctor:</b> intact PTH, CRP, procalcitonin, phosphorus, magnesium, random glucose, measured serum osmolality, vitamin D (25-OH), TSH, free T4. Results pending.']],
-    ['27/12/2026',['<b>Laboratory (20:24):</b> calcium total 3.02 mmol/l (reference 2.2 - 2.9), ionized 1.51 (1.1 - 1.4), albumin 2.85 g/dl; sodium 128; urea 60; creatinine 0.9; Hb 11.6; WBC 26.5 thousand.',
-      '<b>Second opinion on the CT of 21/12 (Prof. Ayda Youssef):</b> tongue mass 8.4 x 6.3 x 9.1 cm; necrotic left cervical nodes up to 5 cm with extracapsular extension, mostly encasing the left internal carotid artery.'],
-      [['labs-date-27-12-2026','Laboratory reports'],['imaging-ct','CT comparison']]]]};
+    {d:'28/12/2026',items:['<b>Calcium result sent to the doctor. Tests requested:</b> intact PTH, CRP, procalcitonin, phosphorus, magnesium, random glucose, measured serum osmolality, vitamin D (25-OH), TSH, free T4. Results pending.']},
+    {d:'27/12/2026',items:['<b>Medical oncology visit:</b> TPF was the first suggestion; after hearing the patient\'s general condition, CF with immunotherapy was suggested instead.',
+      '<b>Laboratory (20:24):</b> calcium total 3.02 mmol/l (reference 2.2 - 2.9), ionized 1.51 (1.1 - 1.4), albumin 2.85 g/dl; sodium 128; urea 60; creatinine 0.9; Hb 11.6; WBC 26.5 thousand.'],
+      docs:()=>byCat('lab').filter(d=>d.d==='27/12/2026'),go:'labs-date-27-12-2026',label:'Laboratory reports'},
+    {items:['<b>Second opinion on the CT of 21/12 (Prof. Ayda Youssef):</b> tongue mass 8.4 x 6.3 x 9.1 cm, isodense before contrast with heterogeneous enhancement and necrosis; necrotic left cervical nodes up to 5 cm with extracapsular extension, mostly encasing the left internal carotid artery. Haematoma is not described.'],
+      docs:()=>byCat('ct').filter(d=>/second opinion/.test(d.t)),go:'imaging-ct',label:'Comparison with the first report'},
+    {d:'26/12/2026',items:['<b>Surgical oncology visit:</b> the course was considered unusual for a typical squamous cell carcinoma, so confirmation of the pathology result was requested from Dr. Elia Anis Labs. A second opinion on the CT was requested because of suspected haematoma.']}]};
 function latest(){return h('section',{class:'latest','aria-label':'Latest updates'},h('h2',{},'Latest updates'),
   h('ul',{},LATEST.lines.map(([d,t])=>h('li',{},h('time',{},d),h('span',{},t)))),
-  h('details',{},h('summary',{}),h('div',{},LATEST.more.map(([d,items,links])=>[h('h3',{},d),ul(items),links?h('div',{},links.map(([to,l],i)=>[i?'   |   ':'',h('a',{class:'lnk',href:'#'+to},l)]).flat()):null]).flat())));}
+  h('details',{},h('summary',{}),h('div',{},LATEST.more.map(m=>{const ds=m.docs?m.docs():[];return [m.d?h('h3',{},m.d):null,ul(m.items),
+    ds.length?h('div',{class:'src'},ds.map((d,i)=>h('button',{class:'thumb',title:d.t,'aria-label':'Open '+d.t,style:`background-image:url("${d.f}")`,onclick:()=>openLB(ds,i)})),h('a',{class:'lnk',href:'#'+m.go},m.label)):null];}).flat())));}
 function overview(sub){const P=DATA.photos;const pick=[P[0],P[4],P[5],P[P.length-2]].map(p=>({...p,t:p.d+(p.n?'  -  '+p.n:'')}));
   const wrap=h('div',{class:'ov'},subTabs([['summary','Summary'],['status','Condition now']],sub,'overview'));
   if(sub==='status'){wrap.append(
