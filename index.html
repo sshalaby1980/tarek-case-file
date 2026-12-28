@@ -427,13 +427,13 @@ const THEN=[['','At diagnosis','21/12/2026'],[
 /* Latest updates: `lines` = at most two, covering the last two days; `more` = shown behind the More button */
 const LATEST={
   lines:[
-    ['28/12','Tracheostomy tube blocked, cleaned by ENT; SpO2 96%. PTH 60, vitamin D 12.8, CRP 44.'],
-    ['26-27/12','Surgeon: pathology confirmation requested. Medical oncologist: CF + immunotherapy suggested.']],
+    ['28/12','<b>Lab results:</b> PTH 60, CRP 44, procalcitonin 0.29, vitamin D 12.8. Calcium 3.02 on 27/12.'],
+    ['28/12','Tracheostomy tube blocked, cleaned by ENT; SpO2 96% on room air.']],
   more:[
-    {d:'28/12/2026',items:['<b>Tracheostomy tube blocked,</b> removed and cleaned by ENT. Clot-like material; scope clear, attributed to suctioning. SpO2 96% on room air. An earlier blockage on 19/12 was relieved by a tube change.'],
-      docs:()=>DATA.photos.filter(p=>p.f==='tongue/z3.jpg').map(p=>({...p,t:p.d+'  -  '+p.n})),go:'photos-28-12-2026',label:'All photographs of 28/12',big:1},
-    {items:['<b>Laboratory (14:50), requested after calcium 3.02 mmol/l on 27/12:</b> intact PTH 60 pg/ml (reference 15 - 65); phosphorus 4.3 mg/dl; magnesium 2.05 mg/dl; vitamin D (25-OH) 12.8 ng/ml (deficient below 20); CRP 44 mg/l (21.1 on 21/12); procalcitonin 0.29 ng/ml (below 0.5); osmolality 284 mOsm/kg (275 - 295); random glucose 82 mg/dl; TSH 0.4 uIU/ml (0.13 on 15/12); free T4 1.2 ng/dl. Calcium, sodium and albumin were not repeated.'],
+    {d:'28/12/2026',items:['<b>Laboratory (14:50), requested after calcium 3.02 mmol/l on 27/12:</b> intact PTH 60 pg/ml (reference 15 - 65); phosphorus 4.3 mg/dl; magnesium 2.05 mg/dl; vitamin D (25-OH) 12.8 ng/ml (deficient below 20); CRP 44 mg/l (21.1 on 21/12); procalcitonin 0.29 ng/ml (below 0.5); osmolality 284 mOsm/kg (275 - 295); random glucose 82 mg/dl; TSH 0.4 uIU/ml (0.13 on 15/12); free T4 1.2 ng/dl. Calcium, sodium and albumin were not repeated.'],
       docs:()=>byCat('lab').filter(d=>d.d==='28/12/2026'),go:'labs-date-28-12-2026',label:'Laboratory reports'},
+    {items:['<b>Tracheostomy tube blocked,</b> removed and cleaned by ENT. Clot-like material; scope clear, attributed to suctioning. SpO2 96% on room air. An earlier blockage on 19/12 was relieved by a tube change.'],
+      docs:()=>DATA.photos.filter(p=>p.f==='tongue/z3.jpg').map(p=>({...p,t:p.d+'  -  '+p.n})),go:'photos-28-12-2026',label:'All photographs of 28/12',big:1},
     {items:['<b>Tongue photographs:</b> six new views added. The brown material over the upper teeth is a protective guard.'],
       docs:()=>DATA.photos.filter(p=>p.d==='28/12/2026').slice(0,1).map(p=>({...p,t:p.d+'  -  '+p.n})),go:'photos-28-12-2026',label:'All photographs of 28/12',big:1},
     {d:'27/12/2026',items:['<b>Material passed during tongue suction:</b> a piece larger than the one passed on 24/12. It was discarded, so it was not examined by pathology and its nature is unknown. The brown part in the photographs is material from the protective guard on the upper teeth, not tissue.'],
@@ -445,7 +445,7 @@ const LATEST={
       docs:()=>byCat('ct').filter(d=>/second opinion/.test(d.t)),go:'imaging-ct',label:'Comparison with the first report'},
     {d:'26/12/2026',items:['<b>Surgical oncology visit:</b> the course was considered unusual for a typical squamous cell carcinoma, so confirmation of the pathology result was requested from Dr. Elia Anis Labs. A second opinion on the CT was requested because of suspected haematoma.']}]};
 function latest(){return h('section',{class:'latest','aria-label':'Latest updates'},h('h2',{},'Latest updates'),
-  h('ul',{},LATEST.lines.map(([d,t])=>h('li',{},h('time',{},d),h('span',{},t)))),
+  h('ul',{},LATEST.lines.map(([d,t])=>h('li',{},h('time',{},d),h('span',{html:t})))),
   h('details',{},h('summary',{}),h('div',{},LATEST.more.map(m=>{const ds=m.docs?m.docs():[];return [m.d?h('h3',{},m.d):null,ul(m.items),
     ds.length?h('div',{class:'src'},ds.map((d,i)=>h('button',{class:m.big?'thumb big':'thumb',title:d.t,'aria-label':'Open '+d.t,style:`background-image:url("${d.f}")`,onclick:()=>openLB(ds,i)})),h('a',{class:'lnk',href:'#'+m.go},m.label)):null];}).flat())));}
 function overview(sub){const P=DATA.photos;const pick=[P[0],P[4],P[5],P.find(p=>p.d==='28/12/2026')].map(p=>({...p,t:p.d+(p.n?'  -  '+p.n:'')}));
