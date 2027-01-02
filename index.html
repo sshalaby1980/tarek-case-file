@@ -373,9 +373,8 @@ const MILE=[
  {d:'2026-12-06',when:'06 - 07/12',k:'ev',ph:2,s:'Admission',t:'Hospital admission',x:'Badran Hospital, for airway compromise.'},
  {d:'2026-12-08',when:'08/12',k:'ev',ph:2,s:'Trach + PEG',t:'Tracheostomy and gastrostomy',x:'Tracheostomy tube (changed to size 8 on 19/12) and gastrostomy feeding tube.'},
  {d:'2026-12-21',when:'21/12',k:'dx',ph:3,s:'CT',t:'CT neck and chest with contrast',key:'Nodes 4.8 x 3.7 cm',x:'Infiltrative mass filling the oral cavity; left cervical necrotic nodes; bilateral lower-lobe consolidation; 6 mm lung nodule; hepatic focal lesions.',go:'imaging-ct',docs:()=>byCat('ct').filter(d=>/Page/.test(d.t)&&!/second opinion/.test(d.t))},
- {d:'2026-12-23',when:'After 21/12',k:'ev',ph:3,t:'Surgical decision',key:'Not resectable',x:'The surgeon reviewed the CT: resection is not achievable and surgery is not planned. Referred for systemic treatment.'},
- {d:'2027-01-02',when:'02/01/2027',k:'ev',ph:3,t:'Port-a-cath placed',key:'Medcomp Dignity CT port, 8F',x:'Medcomp Dignity mid-sized CT port, plastic, 8F, with attachable ChronoFlex polyurethane catheter. REF MRCTI80001, LOT MRXQ310. MR conditional, 3 Tesla. Not made with natural rubber latex. First use after one week, as advised by the doctor.',docs:()=>byCat('dev')}];
-const PHASE=[['Diagnosis and staging','dx'],['Systemic treatment','tx'],['Swelling and airway','ev'],['Restaging','dx']];
+ {d:'2026-12-23',when:'After 21/12',k:'ev',ph:3,t:'Surgical decision',key:'Not resectable',x:'The surgeon reviewed the CT: resection is not achievable and surgery is not planned. Referred for systemic treatment.'}];
+const PHASE=[['Diagnosis and staging','dx'],['Systemic treatment','tx'],['Swelling and airway','ev'],['Restaging','dx'],['Since 26/12/2026','dx']];
 const KIND={dx:'Diagnosis',tx:'Treatment',ev:'Event'};
 const dnum=d=>Math.round((+new Date(d)-day0)/864e5);
 function courseStrip(){const ns='http://www.w3.org/2000/svg';const W=1000,H=158,ml=18,mr=18,ay=86;const x0=day0-2*864e5,x1=+new Date('2026-12-26');const X=d=>ml+(+new Date(d)-x0)/(x1-x0)*(W-ml-mr);
@@ -383,12 +382,12 @@ function courseStrip(){const ns='http://www.w3.org/2000/svg';const W=1000,H=158,
   const add=(tag,a,txt)=>{const e=document.createElementNS(ns,tag);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;s.append(e);return e;};
   const col={dx:'var(--teal)',tx:'var(--amber)',ev:'var(--bad)'};
   const ends=['2026-10-16','2026-11-06','2026-11-28T12:00','2026-12-20','2026-12-26'];
-  PHASE.forEach((p,i)=>{const a=X(ends[i]),b=X(ends[i+1]);add('rect',{x:a,y:ay+14,width:b-a-3,height:5,fill:col[p[1]],opacity:.85});add('text',{x:a,y:ay+35,'font-size':12.5,fill:'var(--mute)'},p[0]);});
+  PHASE.slice(0,4).forEach((p,i)=>{const a=X(ends[i]),b=X(ends[i+1]);add('rect',{x:a,y:ay+14,width:b-a-3,height:5,fill:col[p[1]],opacity:.85});add('text',{x:a,y:ay+35,'font-size':12.5,fill:'var(--mute)'},p[0]);});
   add('line',{x1:ml,x2:W-mr,y1:ay,y2:ay,stroke:'var(--ink)','stroke-width':1});
   [['2026-10-18','18 Oct'],['2026-11-01','1 Nov'],['2026-11-15','15 Nov'],['2026-12-01','1 Dec'],['2026-12-15','15 Dec']].forEach(([d,l])=>{add('line',{x1:X(d),x2:X(d),y1:ay+19,y2:ay+25,stroke:'var(--mute)','stroke-width':1});add('text',{x:X(d),y:ay+62,'text-anchor':'middle','font-size':11.5,fill:'var(--mute)'},l);});
   const levels=[];MILE.filter(m=>m.s).forEach(m=>{const x=X(m.sd||m.d),w=m.s.length*7.4+10;let lv=0;while(levels[lv]!=null&&levels[lv]>x-w/2-4)lv++;levels[lv]=x+w/2;const y=ay-18-lv*22;
     add('line',{x1:x,x2:x,y1:ay-6,y2:y+5,stroke:'var(--rule)','stroke-width':1});
-    const g=document.createElementNS(ns,'a');g.setAttribute('href','#m-'+m.d);g.addEventListener('click',e=>{e.preventDefault();const el=document.getElementById('m-'+m.d);if(el){el.open=true;el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('hit');setTimeout(()=>el.classList.remove('hit'),1600);}});s.append(g);
+    const g=document.createElementNS(ns,'a');g.setAttribute('href','#m-'+m.d);g.addEventListener('click',e=>{e.preventDefault();go('events');setTimeout(()=>{const el=document.getElementById('m-'+m.d);if(el){el.open=true;el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('hit');setTimeout(()=>el.classList.remove('hit'),1600);}},60);});s.append(g);
     const t=document.createElementNS(ns,'text');t.setAttribute('x',x);t.setAttribute('y',y);t.setAttribute('text-anchor','middle');t.setAttribute('font-size',13.5);t.setAttribute('font-weight',600);t.setAttribute('fill','var(--ink)');t.textContent=m.s;g.append(t);
     const mk=m.k==='tx'?add('rect',{x:x-5,y:ay-5,width:10,height:10,fill:col.tx}):m.k==='ev'?add('rect',{x:x-5,y:ay-5,width:10,height:10,fill:col.ev,transform:`rotate(45 ${x} ${ay})`}):add('circle',{cx:x,cy:ay,r:5.5,fill:col.dx});mk.setAttribute('stroke','var(--paper)');mk.setAttribute('stroke-width',1.5);});
   return h('div',{class:'strip'},s);}
@@ -398,12 +397,12 @@ function spark(r){const pts=r.v.map((v,i)=>v==null?null:[+new Date(L.dates[i]),m
   const pl=document.createElementNS(ns,'polyline');pl.setAttribute('points',pts.map(p=>X(p[0])+','+Y(p[1])).join(' '));pl.setAttribute('fill','none');pl.setAttribute('stroke','var(--ink)');pl.setAttribute('stroke-width',1.4);s.append(pl);
   const c=document.createElementNS(ns,'circle');c.setAttribute('cx',X(xs[xs.length-1]));c.setAttribute('cy',Y(ys[ys.length-1]));c.setAttribute('r',2.6);c.setAttribute('fill',isBad(ys[ys.length-1],r)?'var(--bad)':'var(--teal)');s.append(c);return s;}
 function keyLabs(){const names=['Calcium, total','Hemoglobin','WBC','Lymphocytes','Sodium','Albumin','Creatinine','CRP'];return h('div',{class:'tw'},h('table',{class:'klabs'},h('tbody',{},names.map(n=>{const r=L.rows.find(x=>x.name===n);let i=r.v.length-1;while(i>0&&r.v[i]==null)i--;const v=r.v[i];const bad=isBad(v,r);return h('tr',{},h('td',{},r.name,h('span',{class:'unit'},r.unit)),h('td',{class:bad?('bad'+(mean(v)>r.hi?' hi':' lo')):''},fmt(v)),h('td',{class:'ref'},L.labels[i]),h('td',{},spark(r)));}))));}
-function milestones(){const out=[];PHASE.forEach((p,pi)=>{const items=MILE.filter(m=>m.ph===pi);
+function milestones(){const out=[];PHASE.forEach((p,pi)=>{const items=pi===4?pastUpdates():MILE.filter(m=>m.ph===pi);
   out.push(h('div',{class:'phase '+p[1]},h('h3',{},p[0]),h('span',{},'Day '+dnum(items[0].d)+(items.length>1?' to '+dnum(items[items.length-1].d):''))));
   items.forEach(m=>{const docs=m.docs?m.docs():[];out.push(h('details',{class:'ms '+m.k,id:'m-'+m.d},
     h('summary',{},h('span',{class:'when'},m.when),h('i',{}),h('span',{class:'ttl'},m.t),m.key?h('span',{class:'key'},m.key):null),
-    h('div',{class:'body'},h('div',{class:'txt'},m.x),
-      (docs.length||m.go)?h('div',{class:'src'},docs.map((d,i)=>h('button',{class:'thumb',title:d.t,'aria-label':'Open '+d.t,style:`background-image:url("${d.f}")`,onclick:()=>openLB(docs,i)})),m.go?h('a',{class:'lnk',onclick:()=>go(m.go)},docs.length?'Open section':'See details'):null):null)));});});
+    h('div',{class:'body'},m.html?h('div',{class:'txt',html:m.html}):h('div',{class:'txt'},m.x),
+      (docs.length||m.go)?h('div',{class:'src'},docs.map((d,i)=>h('button',{class:m.big?'thumb big':'thumb',title:d.t,'aria-label':'Open '+d.t,style:`background-image:url("${d.f}")`,onclick:()=>openLB(docs,i)})),m.go?h('a',{class:'lnk',onclick:()=>go(m.go)},docs.length?'Open section':'See details'):null):null)));});});
   return h('div',{class:'mlist'},out);}
 /* Shared facts: used by the overview, the sections and the one-page summary */
 const LEAD='Stage IVA carcinoma of the tongue that has progressed. The CT of 21/12/2026 shows a mass filling the oral cavity with necrotic left cervical nodes; the surgeon judged resection not achievable.';
@@ -441,9 +440,9 @@ const LATEST={
     ['02/01','<b>ENT suctioning:</b> a large dark brown to black piece removed, with secretions.'],
     ['02/01','<b>Port-a-cath placed:</b> Medcomp Dignity CT port, 8F. First use after one week.']],
   more:[
-    {d:'02/01/2027',items:['<b>Material suctioned by the ENT physician:</b> in the photographs, a large dark brown to black piece with an appearance of old clotted blood and mucus, yellow-green secretions and smaller dark fragments. This describes the photographs only; the suction site is not recorded and no laboratory or pathology examination is on file. <a class="lnk" href="img/ent-02-01.mp4" target="_blank" rel="noopener">Video, 18 seconds, no sound</a>'],
+    {d:'02/01/2027',k:'ev',items:['<b>Material suctioned by the ENT physician:</b> in the photographs, a large dark brown to black piece with an appearance of old clotted blood and mucus, yellow-green secretions and smaller dark fragments. This describes the photographs only; the suction site is not recorded and no laboratory or pathology examination is on file. <a class="lnk" href="img/ent-02-01.mp4" target="_blank" rel="noopener">Video, 18 seconds, no sound</a>'],
       docs:()=>DATA.photos.filter(p=>p.d==='02/01/2027').map(p=>({...p,t:p.d+'  -  '+p.n})),go:'photos-02-01-2027',label:'Photographs of 02/01',big:1},
-    {items:['<b>Port-a-cath placed.</b> Medcomp Dignity mid-sized CT port, plastic, 8F, with attachable ChronoFlex polyurethane catheter. REF MRCTI80001, LOT MRXQ310. MR conditional, 3 Tesla. Not made with natural rubber latex. The doctor advised waiting one week before first use.'],
+    {k:'ev',items:['<b>Port-a-cath placed.</b> Medcomp Dignity mid-sized CT port, plastic, 8F, with attachable ChronoFlex polyurethane catheter. REF MRCTI80001, LOT MRXQ310. MR conditional, 3 Tesla. Not made with natural rubber latex. The doctor advised waiting one week before first use.'],
       docs:()=>byCat('dev'),go:'documents',label:'All documents'},
     {d:'01/01/2027',items:['<b>Tongue photographs:</b> a pit in the tongue surface under the upper teeth, on the left of the midline, dark red inside with grey-yellow edges. The family reports no blood coming from it. No physician examination of it is on file yet.'],
       docs:()=>DATA.photos.filter(p=>p.d==='01/01/2027').map(p=>({...p,t:p.d+'  -  '+p.n})),go:'photos-01-01-2027',label:'Photographs of 01/01',big:1},
@@ -459,22 +458,29 @@ const LATEST={
       docs:()=>byCat('xr'),go:'imaging-xray',label:'Chest X-ray',big:1},
     {d:'28/12/2026',items:['<b>Laboratory (14:50), requested after calcium 3.02 mmol/l on 27/12:</b> intact PTH 60 pg/ml (reference 15 - 65); phosphorus 4.3 mg/dl; magnesium 2.05 mg/dl; vitamin D (25-OH) 12.8 ng/ml (deficient below 20); CRP 44 mg/l (21.1 on 21/12); procalcitonin 0.29 ng/ml (below 0.5); osmolality 284 mOsm/kg (275 - 295); random glucose 82 mg/dl; TSH 0.4 uIU/ml (0.13 on 15/12); free T4 1.2 ng/dl. Calcium, sodium and albumin were not repeated.','<b>Complete blood count (20:27), second laboratory:</b> Hb 12.7 g/dl (12.5 - 17.8 in this laboratory); WBC 25.2 thousand (neutrophils 95%, of which band forms 5%; lymphocytes 3%, absolute 760); platelets 191 thousand; RDW 15.3.'],
       docs:()=>byCat('lab').filter(d=>d.d==='28/12/2026'),go:'labs-date-28-12-2026',label:'Laboratory reports'},
-    {items:['<b>Tracheostomy tube blocked,</b> removed and cleaned by ENT. Clot-like material; scope clear, attributed to suctioning. SpO2 96% on room air. An earlier blockage on 19/12 was relieved by a tube change.'],
+    {k:'ev',items:['<b>Tracheostomy tube blocked,</b> removed and cleaned by ENT. Clot-like material; scope clear, attributed to suctioning. SpO2 96% on room air. An earlier blockage on 19/12 was relieved by a tube change.'],
       docs:()=>DATA.photos.filter(p=>p.f==='tongue/z3.jpg').map(p=>({...p,t:p.d+'  -  '+p.n})),go:'photos-28-12-2026',label:'All photographs of 28/12',big:1},
     {items:['<b>Tongue photographs:</b> six new views added. The brown material over the upper teeth is a protective guard.'],
       docs:()=>DATA.photos.filter(p=>p.d==='28/12/2026').slice(0,1).map(p=>({...p,t:p.d+'  -  '+p.n})),go:'photos-28-12-2026',label:'All photographs of 28/12',big:1},
-    {d:'27/12/2026',items:['<b>Material passed during tongue suction:</b> a piece larger than the one passed on 24/12. It was discarded, so it was not examined by pathology and its nature is unknown. The brown part in the photographs is material from the protective guard on the upper teeth, not tissue.'],
+    {d:'27/12/2026',k:'ev',items:['<b>Material passed during tongue suction:</b> a piece larger than the one passed on 24/12. It was discarded, so it was not examined by pathology and its nature is unknown. The brown part in the photographs is material from the protective guard on the upper teeth, not tissue.'],
       docs:()=>DATA.photos.filter(p=>p.d==='27/12/2026').map(p=>({...p,t:p.d+'  -  '+p.n})),go:'photos-27-12-2026',label:'Photographs of 27/12',big:1},
-    {items:['<b>Medical oncology visit:</b> TPF was the first suggestion; after hearing the patient\'s general condition, CF with immunotherapy was suggested instead.',
-      '<b>Laboratory (20:24):</b> calcium total 3.02 mmol/l (reference 2.2 - 2.9), ionized 1.51 (1.1 - 1.4), albumin 2.85 g/dl; sodium 128; urea 60; creatinine 0.9; Hb 11.6; WBC 26.5 thousand.'],
+    {items:['<b>Medical oncology visit:</b> TPF was the first suggestion; after hearing the patient\'s general condition, CF with immunotherapy was suggested instead.']},
+    {items:['<b>Laboratory (20:24):</b> calcium total 3.02 mmol/l (reference 2.2 - 2.9), ionized 1.51 (1.1 - 1.4), albumin 2.85 g/dl; sodium 128; urea 60; creatinine 0.9; Hb 11.6; WBC 26.5 thousand.'],
       docs:()=>byCat('lab').filter(d=>d.d==='27/12/2026'),go:'labs-date-27-12-2026',label:'Laboratory reports'},
     {items:['<b>Second opinion on the CT of 21/12 (Prof. Ayda Youssef):</b> tongue mass 8.4 x 6.3 x 9.1 cm, isodense before contrast with heterogeneous enhancement and necrosis; necrotic left cervical nodes up to 5 cm with extracapsular extension, mostly encasing the left internal carotid artery. Haematoma is not described.'],
       docs:()=>byCat('ct').filter(d=>/second opinion/.test(d.t)),go:'imaging-ct',label:'Comparison with the first report'},
     {d:'26/12/2026',items:['<b>Surgical oncology visit:</b> the course was considered unusual for a typical squamous cell carcinoma, so confirmation of the pathology result was requested from Dr. Elia Anis Labs. A second opinion on the CT was requested because of suspected haematoma.']}]};
+/* Standing rule (Samy, 02/01/2027): the box shows the last 3 days only, counted from the newest entry; older entries move to the Events section by themselves. Add new entries at the top of LATEST.more and never delete old ones. */
+const iso=d=>d.split('/').reverse().join('-');
+const UPD=(()=>{let d;return LATEST.more.map(m=>({...m,day:d=m.d||d}));})();
+const isRecent=m=>dnum(iso(UPD[0].day))-dnum(iso(m.day))<3;
+function pastUpdates(){const days=[...new Set(UPD.filter(m=>!isRecent(m)).map(m=>m.day))].reverse();
+  return days.flatMap(day=>UPD.filter(m=>m.day===day).flatMap(m=>m.items.map(t=>{const [,a,b]=t.match(/^<b>(.*?)<\/b>\s*([^]*)$/);return {d:iso(day),when:day.slice(0,5),k:m.k||'dx',t:a.replace(/[:.,]$/,''),html:b[0].toUpperCase()+b.slice(1),docs:m.docs,go:m.go,big:m.big};})));}
+function events(){return h('div',{},h('h2',{},'Events'),h('div',{class:'note',style:'margin:-4px 0 10px'},'In date order. Tap a line for details and the original report. The last three days are in ',h('a',{class:'lnk',onclick:()=>go('overview')},'Latest updates'),'.'),milestones());}
 function latest(){return h('section',{class:'latest','aria-label':'Latest updates'},h('h2',{},'Latest updates'),
   h('ul',{},LATEST.lines.map(([d,t])=>h('li',{},h('time',{},d),h('span',{html:t})))),
-  h('details',{},h('summary',{}),h('div',{},LATEST.more.map(m=>{const ds=m.docs?m.docs():[];return [m.d?h('h3',{},m.d):null,ul(m.items),
-    ds.length?h('div',{class:'src'},ds.map((d,i)=>h('button',{class:m.big?'thumb big':'thumb',title:d.t,'aria-label':'Open '+d.t,style:`background-image:url("${d.f}")`,onclick:()=>openLB(ds,i)})),h('a',{class:'lnk',href:'#'+m.go},m.label)):null];}).flat())));}
+  h('details',{},h('summary',{}),h('div',{},UPD.filter(isRecent).map(m=>{const ds=m.docs?m.docs():[];return [m.d?h('h3',{},m.d):null,ul(m.items),
+    ds.length?h('div',{class:'src'},ds.map((d,i)=>h('button',{class:m.big?'thumb big':'thumb',title:d.t,'aria-label':'Open '+d.t,style:`background-image:url("${d.f}")`,onclick:()=>openLB(ds,i)})),h('a',{class:'lnk',href:'#'+m.go},m.label)):null];}).flat(),h('p',{},h('a',{class:'lnk',href:'#events'},'Earlier events by date')))));}
 function overview(sub){const P=DATA.photos;const pick=[P[0],P[4],P[5],P.find(p=>p.d==='01/01/2027')].map(p=>({...p,t:p.d+(p.n?'  -  '+p.n:'')}));
   const wrap=h('div',{class:'ov'});if(sub==='status')setTimeout(()=>{const e=$('#status');if(e)e.scrollIntoView();},0);
   wrap.append(h('p',{class:'lead'},LEAD),latest(),
@@ -486,7 +492,7 @@ function overview(sub){const P=DATA.photos;const pick=[P[0],P[4],P[5],P.find(p=>
   h('h2',{class:'sechead'},'Course of illness'),
   courseStrip(),
   h('div',{class:'legend'},h('span',{class:'dx'},h('i',{}),'Diagnosis'),h('span',{class:'tx'},h('i',{}),'Treatment'),h('span',{class:'ev'},h('i',{}),'Event')),
-  h('h2',{class:'sechead'},'Milestones'),h('div',{class:'note',style:'margin:-4px 0 10px'},'Tap a line for details and the original report.'),milestones(),
+  h('div',{class:'note'},h('a',{class:'lnk',href:'#events'},'All events by date')),
   card('Tongue over time',h('div',{class:'pstrip'},pick.map((p,i)=>h('button',{class:'pt',onclick:()=>openLB(pick,i),style:`background-image:url("${p.f}")`,'aria-label':'Photograph '+p.d},h('span',{},p.d.slice(0,5))))),h('div',{class:'note'},h('a',{class:'lnk',onclick:()=>go('photos')},`All ${P.length} photographs by date`))));
   return wrap;}
 function pathology(){return h('div',{},card('Pathology and immunohistochemistry (Dr. Elia Anis Labs)',ul(['<b>Punch biopsy, left tongue ulcer</b> (received 27/10/2026): acantholytic squamous cell carcinoma, grade II-III.','<b>PD-L1 (22C3), 04/11/2026:</b> combined positive score (CPS) = 100, positive.','<b>p16, 04/11/2026:</b> nuclear and cytoplasmic staining in 70% of tumour cells.'])),docGrid(byCat('path')));}
@@ -519,7 +525,7 @@ function allDocs(){const names={lab:'Laboratory',ct:'CT',xr:'X-ray',pet:'PET/CT'
 
 /* ---------- search: runs in the page, nothing is sent out ---------- */
 const SYN=[['keytruda','pembrolizumab','pembro'],['dexa','dexamethasone','dexamethazone'],['steroid','corticosteroid','dexamethasone'],['calcium','ca'],['pth','parathyroid','parathormone'],['vitamin d','25-oh'],['sodium','na'],['potassium','k'],['magnesium','mg'],['pd-l1','pdl1','cps'],['carotid','ica'],['gastrostomy','peg'],['tracheostomy','trach'],['meropenem','meronem'],['taxotere','docetaxel'],['xeloda','capecitabine'],['concor','bisoprolol'],['aspocid','aspirin'],['hemoglobin','haemoglobin','hb'],['wbc','leukocytes','tlc'],['echo','echocardiography'],['cbc','blood count','blood picture'],['liver','hepatic'],['nodes','lymph nodes','cervical nodes'],['haematoma','hematoma'],['scc','squamous cell carcinoma'],['chemo','chemotherapy'],['pathology','biopsy'],['glucose','sugar','diabetes'],['jugular','ijv']];
-const SVIEWS=[['overview','Overview'],['labs-summary','Laboratory'],['imaging-ct','CT 21/12'],['imaging-xray','Chest X-ray 29/12'],['imaging-pet','PET/CT 01/11'],['imaging-mri','MRI 19/10'],['pathology','Pathology'],['cardiology','Cardiology'],['treatment-current','Current medication'],['treatment-nutrition','Nutrition'],['treatment-oncology','Oncology treatment'],['treatment-opinion','Expert opinion 30/12'],['treatment-pain','Pain prescriptions']];
+const SVIEWS=[['overview','Overview'],['events','Events'],['labs-summary','Laboratory'],['imaging-ct','CT 21/12'],['imaging-xray','Chest X-ray 29/12'],['imaging-pet','PET/CT 01/11'],['imaging-mri','MRI 19/10'],['pathology','Pathology'],['cardiology','Cardiology'],['treatment-current','Current medication'],['treatment-nutrition','Nutrition'],['treatment-oncology','Oncology treatment'],['treatment-opinion','Expert opinion 30/12'],['treatment-pain','Pain prescriptions']];
 const STEXT='tbody tr,ul.tight li,.lead,.ask li,details.ms,.note';
 const norm=t=>t.replace(/\s+/g,' ').trim();
 const cells=e=>norm(e.tagName==='TR'?[...e.children].map(c=>c.textContent).filter(Boolean).join('  '):e.matches('details.ms')?[...e.querySelectorAll('.when,.ttl,.key,.txt')].map(c=>c.textContent).join('  '):e.textContent);
@@ -555,11 +561,11 @@ $('#bsearch').onclick=()=>go('search');$('#bsum').onclick=()=>go('summary');
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();closeLB();go('search');}});
 
 /* ---------- router ---------- */
-const SECTIONS=[['overview','Overview'],['labs','Laboratory'],['imaging','Imaging'],['pathology','Pathology'],['cardiology','Cardiology'],['treatment','Treatment'],['photos','Tongue photos'],['documents','All documents']];
+const SECTIONS=[['overview','Overview'],['events','Events'],['labs','Laboratory'],['imaging','Imaging'],['pathology','Pathology'],['cardiology','Cardiology'],['treatment','Treatment'],['photos','Tongue photos'],['documents','All documents']];
 const DEF={labs:'summary',imaging:'ct',treatment:'current'};
 function go(p){location.hash='#'+p;}
 function parts(hash){const P=hash.split('-');const sec=P[0]||'overview';return {sec,sub:sec==='photos'?(P.length>1?P.slice(1).join('-'):undefined):P[1],arg:P.length>2?P.slice(2).join('-'):undefined};}
-function viewFor(hash){const {sec,sub,arg}=parts(hash);return {overview:()=>overview(sub||'summary'),labs:()=>labsView(sub||DEF.labs,arg),imaging:()=>imagingView(sub||DEF.imaging),pathology,cardiology,treatment:()=>treatment(sub||DEF.treatment),photos:()=>photosView(sub),documents:allDocs,search:searchView,summary:sheet}[sec]();}
+function viewFor(hash){const {sec,sub,arg}=parts(hash);return {overview:()=>overview(sub||'summary'),events,labs:()=>labsView(sub||DEF.labs,arg),imaging:()=>imagingView(sub||DEF.imaging),pathology,cardiology,treatment:()=>treatment(sub||DEF.treatment),photos:()=>photosView(sub),documents:allDocs,search:searchView,summary:sheet}[sec]();}
 function render(){const {sec}=parts(location.hash.slice(1));const s=SECTIONS.some(x=>x[0]===sec)||sec==='search'||sec==='summary'?sec:'overview';window._viewerKey=null;
   const nav=$('#nav');nav.innerHTML='';const CNT={labs:byCat('lab').length,imaging:byCat('ct').length+byCat('xr').length+byCat('pet').length+byCat('mri').length,pathology:byCat('path').length,cardiology:byCat('cardio').length,photos:DATA.photos.length,documents:docs.length};SECTIONS.forEach(([id,label])=>{const b=h('button',{class:id===s?'on':'',onclick:()=>go(id)},label,CNT[id]?h('span',{},CNT[id]):null);nav.append(b);if(id===s&&innerWidth<=880)setTimeout(()=>b.scrollIntoView({inline:'center',block:'nearest'}),0);});
   const app=$('#app');app.innerHTML='';const v=viewFor(s===sec?location.hash.slice(1):'overview');app.append(v);window.scrollTo(0,0);}
